@@ -4,5 +4,12 @@ export interface GreetingModel {
   allianceName: string;
   playerName: string;
   comment: string;
-  createdAt?: Date;
+  createdAt?: Date | string;
+}
+
+export interface CreateGreetingDto {
+  serverNumber: number;
+  allianceName: string;
+  playerName: string;
+  comment: string;
 }

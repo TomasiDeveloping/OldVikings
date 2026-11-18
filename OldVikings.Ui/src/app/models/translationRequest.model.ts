@@ -1,4 +1,4 @@
-export interface TranslationRequestModel{
+export interface TranslationRequestModel {
   text: string;
   language: string;
 }

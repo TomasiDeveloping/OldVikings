@@ -165,6 +165,25 @@ namespace OldVikings.Api.Migrations
                     b.ToTable("Greetings");
                 });
 
+            modelBuilder.Entity("OldVikings.Api.Database.Entities.MemberPassword", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EncryptedPassword")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("PasswordVersion")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MemberPasswords");
+                });
+
             modelBuilder.Entity("OldVikings.Api.Database.Entities.Player", b =>
                 {
                     b.Property<Guid>("Id")

@@ -92,6 +92,7 @@ try
     builder.Services.AddScoped<IFeedbackHistoryRepository, FeedbackHistoryRepository>();
     builder.Services.AddTransient<IJwtService, JwtService>();
     builder.Services.AddScoped<ITrainRepository, TrainRepository>();
+    builder.Services.AddScoped<IPasswordService, PasswordService>();
 
     //builder.Services.AddQuartz(options =>
     //{

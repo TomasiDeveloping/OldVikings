@@ -34,4 +34,6 @@ public class OldVikingsContext(DbContextOptions<OldVikingsContext> options) : Db
     public DbSet<FeedbackItem> Feedbacks { get; set; }
 
     public DbSet<FeedbackStatusHistory> FeedbackStatusHistories { get; set; }
+
+    public DbSet<MemberPassword> MemberPasswords { get; set; }
 }

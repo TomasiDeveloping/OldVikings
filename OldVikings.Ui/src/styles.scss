@@ -1,50 +1,46 @@
-@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
+@use "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Teko:wght@600;700&display=swap');
 
-@font-face {
-  font-family: 'Viking';
-  src: url('assets/fonts/Viking.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-}
-
-html, body {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  font-family: 'Poppins', sans-serif;
-}
-
-.custom-font {
-  font-family: 'Viking', sans-serif;
+/* === CYBER-VIKING FONTS === */
+.font-cyber {
+  font-family: 'Orbitron', sans-serif;
 }
 
 
-@media (max-width: 767.98px) {
-  .custom-image{
-    max-width: 150px; /* Adjust this value as needed */
-  }
+.font-viking {
+  font-family: 'Teko', sans-serif;
 }
 
-.image-text-container{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 50px;
-  padding-bottom: 50px;
+/* === MODERN GAMING SCROLLBAR === */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-.custom-pagination .ngx-pagination .current {
-  background: #6175d5;
+::-webkit-scrollbar-track {
+  background: #07080a; /* Tiefes Schwarz */
 }
 
-.custom-pagination .ngx-pagination li {
-  color: white;
+::-webkit-scrollbar-thumb {
+  background: #1e293b; /* Slate-800 */
+  border-radius: 4px;
+  border: 1px solid rgba(6, 182, 212, 0.2); /* Dezenter Cyan-Rahmen */
 }
 
-.custom-pagination .ngx-pagination li a{
-  color: white;
+::-webkit-scrollbar-thumb:hover {
+  background: #06b6d4; /* Last War Cyan beim Hover */
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.5);
 }
 
-.custom-pagination .ngx-pagination li a:hover{
-  color: black;
+/* Sanftes Scrollen für die gesamte Seite */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* Versatz nach unten, damit die Navbar den Inhalt nicht verdeckt */
+  background-color: #07080a;
+  color: #f8fafc;
+}
+
+/* Optional: Text-Selection im Game-Style (Cyan statt blau) */
+::selection {
+  background: #06b6d4;
+  color: #07080a;
 }

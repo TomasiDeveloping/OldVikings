@@ -31,7 +31,7 @@ public class R4RoleRepository(OldVikingsContext dbContext, IMapper mapper, ILogg
                 throw new KeyNotFoundException($"Role with ID {r4RoleDto.Id} not found.");
             }
 
-            mapper.Map(r4RoleDto, roleToUpdate);
+            roleToUpdate.PlayerName = r4RoleDto.PlayerName;
 
             await dbContext.SaveChangesAsync(cancellationToken);
 

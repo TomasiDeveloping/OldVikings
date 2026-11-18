@@ -1,4 +1,4 @@
-import {WeeklyScheduleDayModel} from "./weeklyScheduleDay.model";
+import { WeeklyScheduleDayModel } from './weeklyScheduleDay.model';
 
 export interface WeeklyScheduleModel {
   id: string;

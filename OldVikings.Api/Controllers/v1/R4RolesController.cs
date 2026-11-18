@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OldVikings.Api.DataTransferObjects.R4Roles;
 using OldVikings.Api.Interfaces;
 
@@ -23,6 +24,7 @@ namespace OldVikings.Api.Controllers.v1
             }
         }
 
+        [Authorize]
         [HttpPut("{id:guid}")]
         public async Task<ActionResult<R4RoleDto>> UpdateR4Role(Guid id, R4RoleDto r4RoleDto, CancellationToken cancellationToken)
         {

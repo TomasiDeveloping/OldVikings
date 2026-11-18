@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.OpenApi.Validations;
+﻿using Microsoft.AspNetCore.Mvc;
 using OldVikings.Api.DataTransferObjects.Translation;
 using OldVikings.Api.Interfaces;
 

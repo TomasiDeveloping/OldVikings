@@ -40,6 +40,7 @@ namespace OldVikings.Api.Controllers.v1
             }
         }
 
+        [Authorize]
         [HttpPut("vip/{playerId:guid}")]
         public async Task<ActionResult<TrainVipDto>> UpdateTrainVip(Guid playerId, TrainVipDto dto, CancellationToken cancellationToken)
         {
@@ -59,6 +60,7 @@ namespace OldVikings.Api.Controllers.v1
 
         }
 
+        [Authorize]
         [HttpPut("conductor/{playerId:guid}")]
         public async Task<ActionResult<TrainConductorDto>> UpdateTrainConductor(Guid playerId, TrainConductorDto dto, CancellationToken cancellationToken)
         {

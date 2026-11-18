@@ -1,3 +1,3 @@
-export interface TranslationResponseModel{
+export interface TranslationResponseModel {
   translatedText: string;
 }
