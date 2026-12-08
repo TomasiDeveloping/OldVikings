@@ -20,7 +20,7 @@ namespace OldVikings.Api.Migrations
                 table: "WeeklyScheduleDays");
 
             migrationBuilder.AlterColumn<Guid>(
-                name: "VipPlayerId",
+                name: "Vip1PlayerId",
                 table: "WeeklyScheduleDays",
                 type: "uniqueidentifier",
                 nullable: true,
@@ -28,7 +28,7 @@ namespace OldVikings.Api.Migrations
                 oldType: "uniqueidentifier");
 
             migrationBuilder.AlterColumn<Guid>(
-                name: "LeaderPlayerId",
+                name: "Leader1PlayerId",
                 table: "WeeklyScheduleDays",
                 type: "uniqueidentifier",
                 nullable: true,
@@ -38,14 +38,14 @@ namespace OldVikings.Api.Migrations
             migrationBuilder.AddForeignKey(
                 name: "FK_WeeklyScheduleDays_Players_LeaderPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "LeaderPlayerId",
+                column: "Leader1PlayerId",
                 principalTable: "Players",
                 principalColumn: "Id");
 
             migrationBuilder.AddForeignKey(
                 name: "FK_WeeklyScheduleDays_Players_VipPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "VipPlayerId",
+                column: "Vip1PlayerId",
                 principalTable: "Players",
                 principalColumn: "Id");
         }
@@ -62,7 +62,7 @@ namespace OldVikings.Api.Migrations
                 table: "WeeklyScheduleDays");
 
             migrationBuilder.AlterColumn<Guid>(
-                name: "VipPlayerId",
+                name: "Vip1PlayerId",
                 table: "WeeklyScheduleDays",
                 type: "uniqueidentifier",
                 nullable: false,
@@ -72,7 +72,7 @@ namespace OldVikings.Api.Migrations
                 oldNullable: true);
 
             migrationBuilder.AlterColumn<Guid>(
-                name: "LeaderPlayerId",
+                name: "Leader1PlayerId",
                 table: "WeeklyScheduleDays",
                 type: "uniqueidentifier",
                 nullable: false,
@@ -84,7 +84,7 @@ namespace OldVikings.Api.Migrations
             migrationBuilder.AddForeignKey(
                 name: "FK_WeeklyScheduleDays_Players_LeaderPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "LeaderPlayerId",
+                column: "Leader1PlayerId",
                 principalTable: "Players",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.Restrict);
@@ -92,7 +92,7 @@ namespace OldVikings.Api.Migrations
             migrationBuilder.AddForeignKey(
                 name: "FK_WeeklyScheduleDays_Players_VipPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "VipPlayerId",
+                column: "Vip1PlayerId",
                 principalTable: "Players",
                 principalColumn: "Id",
                 onDelete: ReferentialAction.Restrict);

@@ -1,0 +1,240 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-6 sm:space-y-10 relative z-10 text-white overflow-x-hidden">
+
+  <!-- Sektion: Header & Titel -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-amber-500/30 text-amber-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>🛡️</span> {{ 'Rules.Title' | translate }}
+    </div>
+    <h2 class="text-3xl sm:text-4xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-orange-500 to-red-500 uppercase tracking-wider mb-4">
+      {{ 'Rules.MainTitlePart1' | translate }} {{ 'Rules.MainTitlePart2' | translate }}
+    </h2>
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'Rules.Footer' | translate }}
+    </p>
+  </div>
+
+  <!-- Alliance Rules Section -->
+  <div class="space-y-6">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="p-2 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-lg">🛡️</span>
+      <h2 class="text-lg sm:text-2xl font-black text-white uppercase tracking-wider">{{ 'Rules.Title' | translate }}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Rule 1: Inactivity -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">ᚠ</span>
+            {{ 'Rules.Rule1.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule1.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule1.Description2' | translate }}</p>
+          <p class="text-slate-400 text-xs leading-relaxed italic">{{ 'Rules.Rule1.Description3' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 2: Assembly Point -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">ᚢ</span>
+            {{ 'Rules.Rule2.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule2.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule2.Description2' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 3: General Attacks and Looting -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg md:col-span-2 group">
+        <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+          <span class="text-amber-500 font-bold">ᚦ</span>
+          {{ 'Rules.Rule3.Title' | translate }}
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-300">
+          <div class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+            <p class="leading-relaxed">⚔️ {{ 'Rules.Rule3.Description' | translate }}</p>
+            <p class="leading-relaxed">🛡️ {{ 'Rules.Rule3.Description2' | translate }}</p>
+            <p class="leading-relaxed">🚛 {{ 'Rules.Rule3.Description3' | translate }}</p>
+            <a routerLink="/basics" fragment="basic-trucks" class="inline-flex items-center gap-1.5 text-cyan-400 text-xs font-bold hover:text-cyan-300 hover:underline underline-offset-4 transition-all duration-300 cursor-pointer">
+              {{ 'Rules.Rule3.Description4' | translate }}
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+          <div class="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+            <p class="leading-relaxed">📦 {{ 'Rules.Rule3.Description5' | translate }}</p>
+            <a routerLink="/basics" fragment="basic-secret-tasks" class="inline-flex items-center gap-1.5 text-cyan-400 text-xs font-bold hover:text-cyan-300 hover:underline underline-offset-4 transition-all duration-300 cursor-pointer">
+              {{ 'Rules.Rule3.Description4' | translate }}
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rule 4: VS Points -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">ᚨ</span>
+            {{ 'Rules.Rule4.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule4.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.Rule4.Description2' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 5: Saturday Shield -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">ᚱ</span>
+            {{ 'Rules.Rule5.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule5.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.Rule5.Description2' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 6: Train System & Registration -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">🚂</span>
+            {{ 'Rules.Rule6.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule6.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule6.Description2' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule6.Description3' | translate }}</p>
+          <p class="text-slate-400 text-xs leading-relaxed italic">{{ 'Rules.Rule6.Description4' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 7: Removal from the Train System for Rule Violations -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between group">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+            <span class="text-amber-500 font-bold">⚠️</span>
+            {{ 'Rules.Rule7.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">{{ 'Rules.Rule7.Description' | translate }}</p>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.Rule7.Description2' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Rule 8: Enforcement -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-amber-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg md:col-span-2 group">
+        <h3 class="text-xs sm:text-sm font-black text-amber-400 uppercase tracking-widest mb-3 flex items-center gap-2">
+          <span class="text-amber-500 font-bold">Ꚍ</span>
+          {{ 'Rules.Rule8.Title' | translate }}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm text-slate-300">
+          <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+            ⚠️ {{ 'Rules.Rule8.Description' | translate }}
+          </div>
+          <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+            ⚖️ {{ 'Rules.Rule8.Description2' | translate }}
+          </div>
+          <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+            ⚡ {{ 'Rules.Rule8.Description3' | translate }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Note Box -->
+  <div class="relative bg-gradient-to-r from-cyan-950/40 via-slate-900 to-blue-950/40 border border-cyan-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden">
+    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="relative z-10 max-w-3xl mx-auto text-center space-y-3">
+      <h3 class="text-sm sm:text-base font-black text-cyan-400 uppercase tracking-widest">
+        💡 {{ 'Rules.Note.Title' | translate }}
+      </h3>
+      <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+        {{ 'Rules.Note.Description' | translate }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Server Rules Section -->
+  <div class="space-y-6 pt-6">
+    <div class="flex items-center gap-3 mb-2">
+      <span class="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-lg">🌐</span>
+      <h2 class="text-lg sm:text-2xl font-black text-white uppercase tracking-wider">{{ 'Rules.ServerRules.Title' | translate }}</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Abuse -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🚫 {{ 'Rules.ServerRules.Abuse.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.ServerRules.Abuse.Rule1' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Zeroing -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🔥 {{ 'Rules.ServerRules.Zeroing.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.ServerRules.Zeroing.Rule1' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Trucks -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🚛 {{ 'Rules.ServerRules.Trucks.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.ServerRules.Trucks.Rule1' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Villages -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🏘️ {{ 'Rules.ServerRules.Villages.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.ServerRules.Villages.Rule1' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Nap10 -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🤝 {{ 'Rules.ServerRules.Nap10.Title' | translate }}
+          </h3>
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-300">
+            <p class="leading-relaxed"><strong class="text-cyan-300">{{ 'Rules.ServerRules.Nap10.Rule1.Title' | translate }}</strong> {{ 'Rules.ServerRules.Nap10.Rule1.Rule' | translate }}</p>
+            <p class="leading-relaxed"><strong class="text-cyan-300">{{ 'Rules.ServerRules.Nap10.Rule2.Title' | translate }}</strong> {{ 'Rules.ServerRules.Nap10.Rule2.Rule' | translate }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cities -->
+      <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-5 sm:p-6 backdrop-blur-sm shadow-lg flex flex-col justify-between">
+        <div>
+          <h3 class="text-xs sm:text-sm font-black text-cyan-400 uppercase tracking-widest mb-3">
+            🏰 {{ 'Rules.ServerRules.Cities.Title' | translate }}
+          </h3>
+          <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">{{ 'Rules.ServerRules.Cities.Rule1' | translate }}</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

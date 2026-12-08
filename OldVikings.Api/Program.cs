@@ -93,6 +93,7 @@ try
     builder.Services.AddTransient<IJwtService, JwtService>();
     builder.Services.AddScoped<ITrainRepository, TrainRepository>();
     builder.Services.AddScoped<IPasswordService, PasswordService>();
+    builder.Services.AddScoped<IScheduleImageService, ScheduleImageService>();
 
     //builder.Services.AddQuartz(options =>
     //{

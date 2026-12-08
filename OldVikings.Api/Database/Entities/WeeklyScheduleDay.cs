@@ -8,13 +8,17 @@ public class WeeklyScheduleDay
 
     public DateOnly Date { get; set; }
 
-    public Guid? LeaderPlayerId { get; set; }
+    public Guid? Leader1PlayerId { get; set; }
+    public Guid? Leader2PlayerId { get; set; }
 
-    public Guid? VipPlayerId { get; set; }
+    public Guid? Vip1PlayerId { get; set; }
+    public Guid? Vip2PlayerId { get; set; }
 
     public WeeklySchedule Schedule { get; set; } = null!;
 
-    public Player? LeaderPlayer { get; set; }
+    public Player? Leader1Player { get; set; }
+    public Player? Leader2Player { get; set; }
 
-    public Player? VipPlayer { get; set; }
+    public Player? Vip1Player { get; set; }
+    public Player? Vip2Player { get; set; } 
 }

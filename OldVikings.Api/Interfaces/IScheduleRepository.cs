@@ -9,6 +9,8 @@ public interface IScheduleRepository
         int? year = null, CancellationToken cancellationToken = default);
     Task<WeeklyScheduleDto?> GetCurrentWeekAsync(CancellationToken cancellationToken = default);
 
+    Task<WeeklyScheduleDto?> GetLatestWeekAsync(CancellationToken cancellationToken = default);
+
     Task<WeeklyScheduleDto?> GetWeekAfterNextAsync(DateOnly date, CancellationToken cancellationToken = default);
 
     Task<WeeklySchedule?> GetWeeklyAsync(DateOnly weekStarMonday, CancellationToken cancellationToken = default);

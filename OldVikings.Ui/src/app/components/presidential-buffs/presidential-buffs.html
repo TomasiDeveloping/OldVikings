@@ -1,0 +1,281 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>{{ 'PresBuffs.Badge' | translate }}</span>
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider mb-2">
+      {{ 'PresBuffs.Title' | translate }}
+    </h2>
+  </div>
+
+  <!-- What Are Presidential Buffs? -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-4 uppercase text-cyan-400">{{ 'PresBuffs.WhatIs.Title' | translate }}</h3>
+    <p class="text-slate-300 leading-relaxed mb-4">
+      {{ 'PresBuffs.WhatIs.Desc1' | translate }}
+    </p>
+    <p class="text-slate-300 leading-relaxed">
+      {{ 'PresBuffs.WhatIs.Desc2' | translate }}
+    </p>
+  </div>
+
+  <!-- Key Fact -->
+  <div class="bg-cyan-950/30 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-xl font-black text-cyan-400 mb-2 uppercase">{{ 'PresBuffs.KeyFact.Title' | translate }}</h3>
+    <p class="text-cyan-100 leading-relaxed">
+      {{ 'PresBuffs.KeyFact.Desc' | translate }}
+    </p>
+  </div>
+
+  <!-- How the System Works -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-6 uppercase">{{ 'PresBuffs.HowItWorks.Title' | translate }}</h3>
+    <ul class="space-y-3 text-slate-300 mb-6">
+      <li class="flex items-start gap-3"><span class="text-cyan-400">•</span> {{ 'PresBuffs.HowItWorks.L1' | translate }}</li>
+      <li class="flex items-start gap-3"><span class="text-cyan-400">•</span> {{ 'PresBuffs.HowItWorks.L2' | translate }}</li>
+      <li class="flex items-start gap-3"><span class="text-cyan-400">•</span> {{ 'PresBuffs.HowItWorks.L3' | translate }}</li>
+      <li class="flex items-start gap-3"><span class="text-cyan-400">•</span> {{ 'PresBuffs.HowItWorks.L4' | translate }}</li>
+      <li class="flex items-start gap-3"><span class="text-cyan-400">•</span> {{ 'PresBuffs.HowItWorks.L5' | translate }}</li>
+    </ul>
+    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
+      <h4 class="font-bold text-white text-xs uppercase mb-2 tracking-wider">{{ 'PresBuffs.Rules.Title' | translate }}:</h4>
+      <ul class="space-y-2 text-xs text-slate-400">
+        <li>• {{ 'PresBuffs.Rules.R1' | translate }}</li>
+        <li>• {{ 'PresBuffs.Rules.R2' | translate }}</li>
+        <li>• {{ 'PresBuffs.Rules.R3' | translate }}</li>
+        <li>• {{ 'PresBuffs.Rules.R4' | translate }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- President Buffs & Vice President Buffs -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-2 uppercase text-purple-400">{{ 'PresBuffs.Tables.PresTitle' | translate }}</h3>
+      <p class="text-xs text-slate-400 mb-6">{{ 'PresBuffs.Tables.PresContent' | translate }}</p>
+
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+          <tr>
+            <th class="p-3 rounded-l-lg">{{ 'PresBuffs.Tables.ColBuff' | translate }}</th>
+            <th class="p-3 rounded-r-lg text-right">{{ 'PresBuffs.Tables.ColBonus' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 font-mono text-xs">
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.HeroHp' | translate }}</td><td class="p-3 text-right text-purple-300">+5%</td></tr>
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.HeroAtk' | translate }}</td><td class="p-3 text-right text-purple-300">+5%</td></tr>
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.HeroDef' | translate }}</td><td class="p-3 text-right text-purple-300">+5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400">{{ 'PresBuffs.Tables.PresConqPre' | translate }} <strong class="text-white">{{ 'PresBuffs.Tables.PresConqVal' | translate }}</strong></p>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-2 uppercase text-blue-400">{{ 'PresBuffs.Tables.VPTitle' | translate }}</h3>
+      <p class="text-xs text-slate-400 mb-6">{{ 'PresBuffs.Tables.VPContent' | translate }}</p>
+
+      <div class="overflow-x-auto mb-6">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+          <tr>
+            <th class="p-3 rounded-l-lg">{{ 'PresBuffs.Tables.ColBuff' | translate }}</th>
+            <th class="p-3 text-right">{{ 'PresBuffs.Tables.ColNormal' | translate }}</th>
+            <th class="p-3 rounded-r-lg text-right">{{ 'PresBuffs.Tables.ColConq' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 font-mono text-xs">
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.ConstSpeed' | translate }}</td><td class="p-3 text-right">+20%</td><td class="p-3 text-right text-blue-300">+25%</td></tr>
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.ResSpeed' | translate }}</td><td class="p-3 text-right">+20%</td><td class="p-3 text-right text-blue-300">+25%</td></tr>
+          <tr><td class="p-3">{{ 'PresBuffs.Tables.TrainSpeed' | translate }}</td><td class="p-3 text-right">+10%</td><td class="p-3 text-right text-blue-300">+12.5%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400">{{ 'PresBuffs.Tables.VPFooter' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Ministry Positions (Hats) -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-2 uppercase">{{ 'PresBuffs.Hats.Title' | translate }}</h3>
+    <p class="text-slate-400 text-sm mb-8">{{ 'PresBuffs.Hats.Desc' | translate }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Secretary of Development -->
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-1">{{ 'PresBuffs.Hats.DevName' | translate }}</h4>
+        <p class="text-xs text-slate-400 mb-4">{{ 'PresBuffs.Hats.DevDesc' | translate }}</p>
+        <table class="w-full text-left text-xs font-mono">
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Tables.ConstSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+50% <span class="text-slate-500">(+60% Conq)</span></td></tr>
+          <tr><td class="py-2 text-slate-400">{{ 'PresBuffs.Tables.ResSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+25% <span class="text-slate-500">(+30% Conq)</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Secretary of Science -->
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-1">{{ 'PresBuffs.Hats.SciName' | translate }}</h4>
+        <p class="text-xs text-slate-400 mb-4">{{ 'PresBuffs.Hats.SciDesc' | translate }}</p>
+        <table class="w-full text-left text-xs font-mono">
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Tables.ResSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+50% <span class="text-slate-500">(+60% Conq)</span></td></tr>
+          <tr><td class="py-2 text-slate-400">{{ 'PresBuffs.Tables.ConstSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+25% <span class="text-slate-500">(+30% Conq)</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Secretary of Interior -->
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-1">{{ 'PresBuffs.Hats.IntName' | translate }}</h4>
+        <p class="text-xs text-slate-400 mb-4">{{ 'PresBuffs.Hats.IntDesc' | translate }}</p>
+        <table class="w-full text-left text-xs font-mono">
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.FoodOut' | translate }}</td><td class="py-2 text-right text-cyan-300">+100% <span class="text-slate-500">(+150% Conq)</span></td></tr>
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.IronOut' | translate }}</td><td class="py-2 text-right text-cyan-300">+100% <span class="text-slate-500">(+150% Conq)</span></td></tr>
+          <tr><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.CoinOut' | translate }}</td><td class="py-2 text-right text-cyan-300">+100% <span class="text-slate-500">(+150% Conq)</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Secretary of Strategy -->
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-1">{{ 'PresBuffs.Hats.StratName' | translate }}</h4>
+        <p class="text-xs text-slate-400 mb-4">{{ 'PresBuffs.Hats.StratDesc' | translate }}</p>
+        <table class="w-full text-left text-xs font-mono">
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.HospCap' | translate }}</td><td class="py-2 text-right text-cyan-300">+20% <span class="text-slate-500">(+25% Conq)</span></td></tr>
+          <tr><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.HealSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+20% <span class="text-slate-500">(+25% Conq)</span></td></tr>
+        </table>
+      </div>
+
+      <!-- Secretary of Security -->
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 md:col-span-2">
+        <h4 class="font-bold text-white text-base mb-1">{{ 'PresBuffs.Hats.SecName' | translate }}</h4>
+        <p class="text-xs text-slate-400 mb-4">{{ 'PresBuffs.Hats.SecDesc' | translate }}</p>
+        <table class="w-full text-left text-xs font-mono">
+          <tr class="border-b border-slate-800"><td class="py-2 text-slate-400">{{ 'PresBuffs.Hats.TrainCap' | translate }}</td><td class="py-2 text-right text-cyan-300">+20% <span class="text-slate-500">(+25% Conq)</span></td></tr>
+          <tr><td class="py-2 text-slate-400">{{ 'PresBuffs.Tables.TrainSpeed' | translate }}</td><td class="py-2 text-right text-cyan-300">+20% <span class="text-slate-500">(+25% Conq)</span></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conqueror-Only Positions -->
+  <div class="bg-gradient-to-r from-amber-950/30 to-slate-900/50 border border-amber-500/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-2 uppercase text-amber-400">{{ 'PresBuffs.Conqueror.Title' | translate }}</h3>
+    <p class="text-slate-300 text-sm mb-6">{{ 'PresBuffs.Conqueror.Desc' | translate }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-3 text-amber-300">{{ 'PresBuffs.Conqueror.MilName' | translate }}</h4>
+        <div class="space-y-2 text-xs font-mono text-slate-300">
+          <div class="flex justify-between border-b border-slate-800 pb-2"><span>{{ 'PresBuffs.Conqueror.MarchSpeed' | translate }}</span> <span class="text-amber-400">+5%</span></div>
+          <div class="flex justify-between pt-1"><span>{{ 'PresBuffs.Conqueror.CasualtyRate' | translate }}</span> <span class="text-amber-400">+5%</span></div>
+        </div>
+      </div>
+      <div class="bg-slate-950 p-5 rounded-xl border border-slate-800">
+        <h4 class="font-bold text-white text-base mb-3 text-amber-300">{{ 'PresBuffs.Conqueror.AdminName' | translate }}</h4>
+        <div class="space-y-2 text-xs font-mono text-slate-300">
+          <div class="flex justify-between border-b border-slate-800 pb-2"><span>{{ 'PresBuffs.Tables.ConstSpeed' | translate }}</span> <span class="text-amber-400">+60%</span></div>
+          <div class="flex justify-between pt-1"><span>{{ 'PresBuffs.Tables.ResSpeed' | translate }}</span> <span class="text-amber-400">+60%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-amber-900/20 border border-amber-500/30 p-4 rounded-xl text-xs text-amber-200">
+      <strong class="font-bold block mb-1">{{ 'PresBuffs.Conqueror.TipTitle' | translate }}</strong>
+      {{ 'PresBuffs.Conqueror.TipDesc' | translate }}
+    </div>
+  </div>
+
+  <!-- Which Hat Should You Pick? -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-6 uppercase">{{ 'PresBuffs.QuickRef.Title' | translate }}</h3>
+    <p class="text-slate-400 text-sm mb-4">{{ 'PresBuffs.QuickRef.Desc' | translate }}</p>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+        <tr>
+          <th class="p-3 rounded-l-lg">{{ 'PresBuffs.QuickRef.ColGoal' | translate }}</th>
+          <th class="p-3 rounded-r-lg text-right">{{ 'PresBuffs.QuickRef.ColBest' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs">
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal1' | translate }}</td><td class="p-3 text-right text-cyan-300">{{ 'PresBuffs.QuickRef.Res1' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal2' | translate }}</td><td class="p-3 text-right text-cyan-300">{{ 'PresBuffs.QuickRef.Res2' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal3' | translate }}</td><td class="p-3 text-right text-amber-300">{{ 'PresBuffs.QuickRef.Res3' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal4' | translate }}</td><td class="p-3 text-right text-cyan-300">{{ 'PresBuffs.QuickRef.Res4' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal5' | translate }}</td><td class="p-3 text-right text-cyan-300">{{ 'PresBuffs.QuickRef.Res5' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold">{{ 'PresBuffs.QuickRef.Goal6' | translate }}</td><td class="p-3 text-right text-cyan-300">{{ 'PresBuffs.QuickRef.Res6' | translate }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Tips & Common Mistakes Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Tips for Maximising Your Buffs -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-6 uppercase text-cyan-400">{{ 'PresBuffs.Tips.Title' | translate }}</h3>
+
+      <div class="space-y-6 text-sm text-slate-300">
+        <div>
+          <h4 class="font-bold text-white mb-2">{{ 'PresBuffs.Tips.TimingTitle' | translate }}</h4>
+          <p class="text-xs text-slate-400 mb-2">{{ 'PresBuffs.Tips.TimingDesc' | translate }}</p>
+          <ul class="space-y-1 text-xs text-slate-400 list-disc list-inside">
+            <li>{{ 'PresBuffs.Tips.T1' | translate }}</li>
+            <li>{{ 'PresBuffs.Tips.T2' | translate }}</li>
+            <li>{{ 'PresBuffs.Tips.T3' | translate }}</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-2">{{ 'PresBuffs.Tips.StackTitle' | translate }}</h4>
+          <p class="text-xs text-slate-400 mb-2">{{ 'PresBuffs.Tips.StackDesc' | translate }}</p>
+          <ul class="space-y-1 text-xs text-slate-400 list-disc list-inside">
+            <li>{{ 'PresBuffs.Tips.S1' | translate }}</li>
+            <li>{{ 'PresBuffs.Tips.S2' | translate }}</li>
+            <li>{{ 'PresBuffs.Tips.S3' | translate }}</li>
+            <li>{{ 'PresBuffs.Tips.S4' | translate }}</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-2">{{ 'PresBuffs.Tips.ArmsTitle' | translate }}</h4>
+          <p class="text-xs text-slate-400">{{ 'PresBuffs.Tips.ArmsDesc' | translate }}</p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-2">{{ 'PresBuffs.Tips.ExtendTitle' | translate }}</h4>
+          <p class="text-xs text-slate-400">{{ 'PresBuffs.Tips.ExtendDesc' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes -->
+    <div class="bg-red-950/20 border border-red-900/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-6 uppercase text-red-400">{{ 'PresBuffs.Mistakes.Title' | translate }}</h3>
+      <ul class="space-y-4 text-sm text-slate-300">
+        <li class="flex items-start gap-3">
+          <span class="text-red-400 font-bold">✕</span>
+          <div class="text-xs text-slate-400">{{ 'PresBuffs.Mistakes.M1' | translate }}</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-red-400 font-bold">✕</span>
+          <div class="text-xs text-slate-400">{{ 'PresBuffs.Mistakes.M2' | translate }}</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-red-400 font-bold">✕</span>
+          <div class="text-xs text-slate-400">{{ 'PresBuffs.Mistakes.M3' | translate }}</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-red-400 font-bold">✕</span>
+          <div class="text-xs text-slate-400">{{ 'PresBuffs.Mistakes.M4' | translate }}</div>
+        </li>
+        <li class="flex items-start gap-3">
+          <span class="text-red-400 font-bold">✕</span>
+          <div class="text-xs text-slate-400">{{ 'PresBuffs.Mistakes.M5' | translate }}</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,245 @@
+<div class="min-h-screen bg-[#07080b] text-slate-100 pt-24 pb-20 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto space-y-10">
+
+    <!-- Header Section -->
+    <div class="text-center space-y-3">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-black uppercase tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+        <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+        {{ 'Mvp.Badge' | translate }}
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-black uppercase tracking-wider text-white">
+        {{ 'Mvp.Title' | translate }} <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-teal-300">{{ 'Mvp.LeaderboardSuffix' | translate }}</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-sm text-slate-400">
+        {{ 'Mvp.Subtitle' | translate }}
+      </p>
+    </div>
+
+    <!-- Loading / Error States -->
+    @if (isLoading()) {
+      <div class="flex flex-col justify-center items-center py-24 space-y-4">
+        <div class="animate-spin rounded-full h-12 w-12 border-2 border-cyan-400 border-t-transparent"></div>
+        <p class="text-xs text-slate-500 uppercase tracking-widest animate-pulse">{{ 'Mvp.States.Loading' | translate }}</p>
+      </div>
+    } @else if (errorMessage()) {
+      <div class="bg-red-500/10 border border-red-500/20 rounded-2xl p-6 text-center text-red-400 text-xs">
+        {{ errorMessage() }}
+      </div>
+    } @else if (sortedPlayers().length === 0) {
+      <div class="bg-[#0e1017] border border-slate-800 rounded-2xl p-16 text-center text-slate-400 text-xs">
+        {{ 'Mvp.NoPlayersFound' | translate }}
+      </div>
+    } @else {
+
+      <!-- TOP 1: HERO MVP SPOTLIGHT CARD -->
+      @if (currentMvp()) {
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#121624] via-[#0e1017] to-[#0a0c12] border border-cyan-500/40 p-6 sm:p-8 shadow-[0_0_40px_rgba(6,182,212,0.12)]">
+          <!-- Background Glow Elements -->
+          <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute right-1/3 -bottom-20 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+
+            <!-- Left: Badge & Player Info -->
+            <div class="flex items-center gap-5">
+              <div class="relative flex-shrink-0">
+                <div class="absolute -inset-2 bg-gradient-to-r from-amber-500 to-cyan-500 rounded-2xl blur opacity-30 animate-pulse"></div>
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#141824] border-2 border-amber-400/60 flex items-center justify-center shadow-xl">
+                  <svg class="w-10 h-10 text-amber-400" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3a1 1 0 01-1 1H6a1 1 0 01-1-1v-1h14v1z"/>
+                  </svg>
+                  <span class="absolute -top-3 -right-3 bg-amber-500 text-slate-950 font-black text-[10px] uppercase px-2 py-0.5 rounded-full shadow-lg border border-amber-300">
+                    {{ 'Mvp.Hero.BadgeMvp' | translate }}
+                  </span>
+                </div>
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="inline-flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                  {{ 'Mvp.Hero.ChampionSubtitle' | translate }}
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">
+                  {{ currentMvp()!.name }}
+                </h2>
+                <div class="flex items-center gap-3 text-xs">
+                  <span class="px-2.5 py-0.5 rounded-md bg-slate-800/80 border border-slate-700 text-slate-300 font-semibold">
+                    {{ currentMvp()!.allianceRank }}
+                  </span>
+                  @if (currentMvp()!.hasParticipatedInOldestDuel) {
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                      {{ 'Mvp.HistoryStatus.Complete' | translate }}
+                    </span>
+                  } @else {
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                      {{ 'Mvp.HistoryStatus.Partial' | translate }}
+                    </span>
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full lg:w-auto">
+              <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-3.5 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">{{ 'Mvp.Hero.PointsLabel' | translate }}</div>
+                <div class="text-sm sm:text-base font-mono font-bold text-white">{{ currentMvp()!.duelPointsLast3Weeks | number }}</div>
+              </div>
+              <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl p-3.5 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400 mb-1">{{ 'Mvp.Hero.EventsLabel' | translate }}</div>
+                <div class="text-sm sm:text-base font-mono font-bold text-white">{{ currentMvp()!.marshalParticipationCount }} / {{ currentMvp()!.desertStormParticipationCount }}</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1 bg-cyan-500/10 border border-cyan-500/30 rounded-2xl p-3.5 text-center">
+                <div class="text-[10px] uppercase tracking-wider text-cyan-400 font-bold mb-1">{{ 'Mvp.Hero.TotalScoreLabel' | translate }}</div>
+                <div class="text-lg sm:text-xl font-mono font-black text-cyan-300">{{ currentMvp()!.mvpScore | number:'1.1-2' }}</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      }
+
+      <!-- LEADERBOARD TABLE (Ranks 2+) -->
+      <div class="bg-[#0e1017] border border-slate-800/80 rounded-3xl overflow-hidden shadow-2xl backdrop-blur-md">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+            <tr class="bg-[#131622] border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              <th class="py-4 px-6 text-center w-20">{{ 'Mvp.Table.RankHeader' | translate }}</th>
+              <th class="py-4 px-6">{{ 'Mvp.Table.Name' | translate }}</th>
+              <th class="py-4 px-6">{{ 'Mvp.Table.Rank' | translate }}</th>
+              <th class="py-4 px-6 text-right">{{ 'Mvp.Table.DuelPoints' | translate }}</th>
+              <th class="py-4 px-6 text-center">{{ 'Mvp.Table.Marshal' | translate }}</th>
+              <th class="py-4 px-6 text-center">{{ 'Mvp.Table.DesertStorm' | translate }}</th>
+              <th class="py-4 px-6 text-center">{{ 'Mvp.Table.History' | translate }}</th>
+              <th class="py-4 px-6 text-right text-cyan-400">{{ 'Mvp.Table.MvpScore' | translate }}</th>
+            </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800/50 text-xs">
+              @for (player of remainingPlayers(); track player.name; let i = $index) {
+                @let actualRank = i + 2;
+                <tr class="hover:bg-slate-900/40 transition-colors">
+                  <td class="py-4 px-6 text-center font-black">
+                    @if (actualRank === 2) {
+                      <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-slate-300/15 border border-slate-300/30 text-slate-200">2</span>
+                    } @else if (actualRank === 3) {
+                      <span class="inline-flex items-center justify-center w-7 h-7 rounded-xl bg-amber-700/20 border border-amber-700/40 text-amber-600">3</span>
+                    } @else {
+                      <span class="text-slate-500 font-mono">{{ actualRank }}</span>
+                    }
+                  </td>
+                  <td class="py-4 px-6 font-bold text-white">{{ player.name }}</td>
+                  <td class="py-4 px-6 text-slate-400">{{ player.allianceRank }}</td>
+                  <td class="py-4 px-6 text-right font-mono text-slate-300">{{ player.duelPointsLast3Weeks | number }}</td>
+                  <td class="py-4 px-6 text-center font-mono text-slate-300">{{ player.marshalParticipationCount }}</td>
+                  <td class="py-4 px-6 text-center font-mono text-slate-300">{{ player.desertStormParticipationCount }}</td>
+                  <td class="py-4 px-6 text-center">
+                    @if (player.hasParticipatedInOldestDuel) {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{{ 'Mvp.HistoryStatus.Complete' | translate }}</span>
+                    } @else {
+                      <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20" [title]="'Mvp.HistoryStatus.NewTitle' | translate">{{ 'Mvp.HistoryStatus.Partial' | translate }}</span>
+                    }
+                  </td>
+                  <td class="py-4 px-6 text-right font-mono font-black text-cyan-400 text-sm">{{ player.mvpScore | number:'1.1-2' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    }
+
+    <!-- EVALUATION CRITERIA SECTION -->
+    <div class="bg-[#0e1017] border border-slate-800/80 rounded-3xl p-6 sm:p-8 shadow-xl backdrop-blur-md relative overflow-hidden space-y-8">
+      <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="space-y-2">
+        <h2 class="text-lg font-black text-white uppercase tracking-wider flex items-center gap-2">
+          <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          {{ 'Mvp.Criteria.Title' | translate }}
+        </h2>
+        <p class="text-xs text-slate-400">{{ 'Mvp.Criteria.Subtitle' | translate }}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-slate-300">
+        <div class="bg-[#131622] border border-slate-800 rounded-2xl p-5 space-y-2 shadow-inner">
+          <div class="text-cyan-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-cyan-500/20 flex items-center justify-center text-[10px]">1</span>
+            {{ 'Mvp.Criteria.Rule1Title' | translate }}
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">{{ 'Mvp.Criteria.Rule1Desc' | translate }}</p>
+        </div>
+
+        <div class="bg-[#131622] border border-slate-800 rounded-2xl p-5 space-y-2 shadow-inner">
+          <div class="text-amber-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center text-[10px]">2</span>
+            {{ 'Mvp.Criteria.Rule2Title' | translate }}
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">{{ 'Mvp.Criteria.Rule2Desc' | translate }}</p>
+        </div>
+
+        <div class="bg-[#131622] border border-slate-800 rounded-2xl p-5 space-y-2 shadow-inner">
+          <div class="text-purple-400 font-bold text-xs uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-purple-500/20 flex items-center justify-center text-[10px]">3</span>
+            {{ 'Mvp.Criteria.Rule3Title' | translate }}
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">{{ 'Mvp.Criteria.Rule3Desc' | translate }}</p>
+        </div>
+      </div>
+
+      <!-- Example Walkthrough -->
+      <div class="bg-gradient-to-br from-slate-900 via-[#131622] to-slate-900 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl">
+        <div class="flex items-center gap-3 border-b border-slate-800 pb-4">
+          <div class="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+          </div>
+          <div>
+            <div class="text-xs font-black uppercase tracking-wider text-cyan-400">{{ 'Mvp.Criteria.ExampleWalkthroughTitle' | translate }}</div>
+            <h3 class="text-base font-bold text-white">{{ 'Mvp.Criteria.ExampleHeader' | translate }}</h3>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 text-xs">
+          <span class="text-slate-400 font-medium">{{ 'Mvp.Criteria.SampleProfileLabel' | translate }}</span>
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-300 font-mono">{{ 'Mvp.Criteria.SampleVs' | translate }}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-300 font-mono">{{ 'Mvp.Criteria.SampleMarshal' | translate }}</span>
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 font-mono">{{ 'Mvp.Criteria.SampleDs' | translate }}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#0e1017] border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300">{{ 'Mvp.Criteria.Step1Title' | translate }}</span>
+              <span class="text-cyan-400 font-mono font-bold">{{ 'Mvp.Criteria.Step1Result' | translate }}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-mono bg-slate-900/60 p-2 rounded border border-slate-800/60">
+              {{ 'Mvp.Criteria.Step1Formula' | translate }}
+            </p>
+          </div>
+
+          <div class="bg-[#0e1017] border border-slate-800 rounded-xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-300">{{ 'Mvp.Criteria.Step2Title' | translate }}</span>
+              <span class="text-amber-400 font-mono font-bold">{{ 'Mvp.Criteria.Step2Result' | translate }}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-mono bg-slate-900/60 p-2 rounded border border-slate-800/60" [innerHTML]="'Mvp.Criteria.Step2Formula' | translate"></p>
+          </div>
+        </div>
+
+        <div class="bg-cyan-500/10 border border-cyan-500/30 rounded-xl p-4 flex items-center justify-between">
+          <div class="text-xs uppercase tracking-wider font-bold text-cyan-300">
+            {{ 'Mvp.Criteria.FinalScoreLabel' | translate }}
+          </div>
+          <div class="text-xl font-mono font-black text-cyan-400">
+            {{ 'Mvp.Criteria.FinalScoreValue' | translate }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</div>

@@ -4,7 +4,9 @@ public class WeeklyScheduleDayDto
 {
     public DateOnly Date { get; set; }
 
-    public string? LeaderPlayer { get; set; }
+    public string? Leader1Player { get; set; }
+    public string? Leader2Player { get; set; }
 
-    public string? VipPlayer { get; set; }
+    public string? Vip1Player { get; set; }
+    public string? Vip2Player { get; set; }
 }

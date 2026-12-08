@@ -1,0 +1,63 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-10 sm:space-y-12 relative z-10 text-white">
+
+  <!-- Header & Titel (Exakt im Stil deiner App) -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>⚖️</span> {{ 'Legal.Badge' | translate }}
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider mb-4">
+      {{ 'Legal.Title' | translate }}
+    </h2>
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'Legal.Subtitle' | translate }}
+    </p>
+  </div>
+
+  <!-- Sektion 1: Impressum -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4">
+    <h3 class="text-lg font-bold text-cyan-400 flex items-center gap-2 font-cyber tracking-wide">
+      <span>📌</span> {{ 'Legal.Imprint.Heading' | translate }}
+    </h3>
+    <div class="text-slate-300 text-sm space-y-3 leading-relaxed">
+      <p>{{ 'Legal.Imprint.Text1' | translate }}</p>
+
+      <!-- Firmendaten-Box -->
+      <div class="bg-slate-950/60 p-4 sm:p-5 rounded-xl border border-slate-800/80 space-y-2 font-mono text-xs">
+        <p><strong>{{ 'Legal.Imprint.Company' | translate }}:</strong> TomasiDeveloping</p>
+        <p><strong>{{ 'Legal.Imprint.Owner' | translate }}:</strong> Patrick Tomasi</p>
+        <p><strong>{{ 'Legal.Imprint.Address' | translate }}:</strong> 4468 Kienberg, Schweiz</p>
+        <p><strong>{{ 'Legal.Imprint.Alliance' | translate }}:</strong> Old Vikings [VI5]</p>
+        <p>
+          <strong>{{ 'Legal.Imprint.Contact' | translate }}:</strong>
+          <a href="mailto:&#105;&#110;&#102;&#111;&#64;&#116;&#111;&#109;&#97;&#115;&#105;&#45;&#100;&#101;&#118;&#101;&#108;&#111;&#112;&#105;&#110;&#103;&#46;&#99;&#104;"
+             class="text-cyan-400 hover:text-cyan-300 hover:underline transition-colors">
+            info&#64;tomasi-developing.ch
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sektion 2: Haftungsausschluss -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4">
+    <h3 class="text-lg font-bold text-cyan-400 flex items-center gap-2 font-cyber tracking-wide">
+      <span>🛡️</span> {{ 'Legal.Disclaimer.Heading' | translate }}
+    </h3>
+    <div class="text-slate-300 text-sm space-y-3 leading-relaxed">
+      <p>{{ 'Legal.Disclaimer.Text1' | translate }}</p>
+      <p>{{ 'Legal.Disclaimer.Text2' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Sektion 3: Datenschutz (nDSG konform) -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4">
+    <h3 class="text-lg font-bold text-cyan-400 flex items-center gap-2 font-cyber tracking-wide">
+      <span>🔒</span> {{ 'Legal.Privacy.Heading' | translate }}
+    </h3>
+    <div class="text-slate-300 text-sm space-y-3 leading-relaxed">
+      <p>{{ 'Legal.Privacy.Text1' | translate }}</p>
+      <p>{{ 'Legal.Privacy.Text2' | translate }}</p>
+    </div>
+  </div>
+
+</div>

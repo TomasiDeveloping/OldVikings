@@ -1,0 +1,65 @@
+<!-- GLOBAL BACKGROUND (Fixed and active on every page) -->
+<div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden">
+  <img src="/images/background.webp" alt="Global Background" class="w-full h-full object-cover object-[center_center] filter brightness-90 scale-105" />
+  <!-- Dark gradient overlay for optimal readability -->
+  <div class="absolute inset-0 bg-gradient-to-t from-[#07080a] via-[#07080a]/60 to-transparent"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-[#07080a]/80 via-transparent to-[#07080a]"></div>
+  <!-- Subtle Cyber Grid Pattern -->
+  <div class="absolute inset-0 bg-[linear-gradient(to_right,#06b6d408_1px,transparent_1px),linear-gradient(to_bottom,#06b6d408_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+</div>
+
+<!-- MAIN CONTAINER AS STICKY FOOTER STRUCTURE -->
+<div class="min-h-screen flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- TOP AREA: Navigation -->
+  <div>
+    <app-navbar></app-navbar>
+  </div>
+
+  <!-- MIDDLE AREA: Grows flexibly and centers content (e.g. Login) perfectly -->
+  <main class="flex-grow flex flex-col justify-center">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- BOTTOM AREA: Global Footer (now always stays neatly at the bottom) -->
+  <div>
+    <app-footer></app-footer>
+  </div>
+
+</div>
+
+<!-- Scroll to Top Button -->
+<button (click)="scrollToTop()"
+        [class.opacity-100]="showScrollTop"
+        [class.translate-y-0]="showScrollTop"
+        [class.opacity-0]="!showScrollTop"
+        [class.translate-y-4]="!showScrollTop"
+        [class.pointer-events-none]="!showScrollTop"
+        class="fixed bottom-6 right-6 z-50 p-3.5 rounded-xl bg-slate-950/90 hover:bg-slate-900 border-2 border-cyan-500/50 text-cyan-400 shadow-lg shadow-cyan-500/20 hover:border-cyan-400 hover:shadow-cyan-500/40 transition-all duration-300 transform cursor-pointer group">
+  <span class="block group-hover:-translate-y-1 transition-transform text-lg">▲</span>
+</button>
+
+<!-- Global Notification (Toast Replacement) -->
+@if (notificationService.notification(); as notif) {
+  <div class="fixed bottom-6 right-6 z-50 transition-all duration-300 transform">
+    <div class="px-5 py-3.5 rounded-xl shadow-2xl border bg-slate-900 backdrop-blur-xl flex items-center gap-3 text-sm font-medium tracking-wide text-white"
+         [class.border-red-500]="notif.type === 'error'"
+         [class.border-emerald-500]="notif.type === 'success'"
+         [class.border-cyan-500]="notif.type === 'info'">
+
+      <!-- Icon depending on notification type -->
+      <span class="text-base font-bold"
+            [class.text-red-400]="notif.type === 'error'"
+            [class.text-emerald-400]="notif.type === 'success'"
+            [class.text-cyan-400]="notif.type === 'info'">
+           @switch (notif.type) {
+             @case ('success') { ✓ }
+             @case ('error') { ✕ }
+             @default { ℹ }
+           }
+         </span>
+
+      <span [innerHTML]="notif.text"></span>
+    </div>
+  </div>
+}

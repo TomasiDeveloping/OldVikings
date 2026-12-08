@@ -245,7 +245,9 @@ public class WebHooksController(
     }
 
     [HttpGet("train-start")]
-    public async Task<IActionResult> TrainStartReminder([FromQuery]string key)
+    public async Task<IActionResult> TrainStartReminder(
+        [FromQuery] string key,
+        [FromQuery] int trainNumber = 1)
     {
         try
         {
@@ -254,7 +256,12 @@ public class WebHooksController(
                 return Unauthorized();
             }
 
-            var jsonBody = GetTrainStartContent();
+            if (trainNumber is not (1 or 2))
+            {
+                return BadRequest("Invalid trainNumber. Allowed values are 1 or 2.");
+            }
+
+            var jsonBody = GetTrainStartContent(trainNumber);
 
             var response = await SendToDiscordWebhook(_discordWebhookOptions.TrainChannelUrl, jsonBody);
 
@@ -273,7 +280,9 @@ public class WebHooksController(
     }
 
     [HttpGet("train-departure")]
-    public async Task<IActionResult> TrainDepartureReminder([FromQuery]string key)
+    public async Task<IActionResult> TrainDepartureReminder(
+        [FromQuery] string key,
+        [FromQuery] int trainNumber = 1)
     {
         try
         {
@@ -282,7 +291,12 @@ public class WebHooksController(
                 return Unauthorized();
             }
 
-            var jsonBody = GetTrainDepartureContent();
+            if (trainNumber is not (1 or 2))
+            {
+                return BadRequest("Invalid trainNumber. Allowed values are 1 or 2.");
+            }
+
+            var jsonBody = GetTrainDepartureContent(trainNumber);
 
             var response = await SendToDiscordWebhook(_discordWebhookOptions.TrainChannelUrl, jsonBody);
 
@@ -444,44 +458,42 @@ public class WebHooksController(
                """;
     }
 
-    private static string GetTrainStartContent()
+    private static string GetTrainStartContent(int trainNumber)
     {
-        return """
-
-               {
-                 "content": "@everyone",
-                 "embeds": [
-                   {
-                     "title": "🚆 Train assignment incoming",
-                     "description": "The train will be assigned shortly.\n\nOnce it's live, you’ll have **4 hours** to apply.\nSpots will be distributed **randomly** among all applicants.\n\nPlease make sure to apply within the time window.",
-                     "color": 3447003,
-                     "footer": {
-                       "text": "Train – 4 hours to apply after assignment."
+        return $$"""
+                 {
+                   "content": "@everyone",
+                   "embeds": [
+                     {
+                       "title": "🚆 Train {{trainNumber}} assignment incoming",
+                       "description": "**Train {{trainNumber}}** will be assigned shortly.\n\nOnce it's live, you’ll have **4 hours** to apply.\nSpots will be distributed **randomly** among all applicants.\n\nPlease make sure to apply within the time window.",
+                       "color": 3447003,
+                       "footer": {
+                         "text": "Train {{trainNumber}} – 4 hours to apply after assignment."
+                       }
                      }
-                   }
-                 ]
-               }
-               """;
+                   ]
+                 }
+                 """;
     }
 
-    private static string GetTrainDepartureContent()
+    private static string GetTrainDepartureContent(int trainNumber)
     {
-        return """
-
-               {
-                 "content": "@everyone",
-                 "embeds": [
-                   {
-                     "title": "⏳ Final reminder – Train applications closing soon!",
-                     "description": "Only a short time left to apply for the current train.\n\nIf you haven't submitted your application yet, do it now.\n\nOnce the window closes, no more entries will be accepted.",
-                     "color": 15105570,
-                     "footer": {
-                       "text": "Train – Last chance to apply."
+        return $$"""
+                 {
+                   "content": "@everyone",
+                   "embeds": [
+                     {
+                       "title": "⏳ Final reminder – Train {{trainNumber}} applications closing soon!",
+                       "description": "Only a short time left to apply for **Train {{trainNumber}}**.\n\nIf you haven't submitted your application yet, do it now.\n\nOnce the window closes, no more entries will be accepted.",
+                       "color": 15105570,
+                       "footer": {
+                         "text": "Train {{trainNumber}} – Last chance to apply."
+                       }
                      }
-                   }
-                 ]
-               }
-               """;
+                   ]
+                 }
+                 """;
     }
 
     private static string GetDesertBrawlContent(string team)

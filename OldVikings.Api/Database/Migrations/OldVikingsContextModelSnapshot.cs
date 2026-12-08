@@ -17,7 +17,7 @@ namespace OldVikings.Api.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.1")
+                .HasAnnotation("ProductVersion", "10.0.15")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -363,20 +363,30 @@ namespace OldVikings.Api.Migrations
                     b.Property<DateOnly>("Date")
                         .HasColumnType("date");
 
-                    b.Property<Guid?>("LeaderPlayerId")
+                    b.Property<Guid?>("Leader1PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("Leader2PlayerId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<Guid>("ScheduleId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid?>("VipPlayerId")
+                    b.Property<Guid?>("Vip1PlayerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("Vip2PlayerId")
                         .HasColumnType("uniqueidentifier");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LeaderPlayerId");
+                    b.HasIndex("Leader1PlayerId");
 
-                    b.HasIndex("VipPlayerId");
+                    b.HasIndex("Leader2PlayerId");
+
+                    b.HasIndex("Vip1PlayerId");
+
+                    b.HasIndex("Vip2PlayerId");
 
                     b.HasIndex("ScheduleId", "Date")
                         .IsUnique();
@@ -419,9 +429,14 @@ namespace OldVikings.Api.Migrations
 
             modelBuilder.Entity("OldVikings.Api.Database.Entities.WeeklyScheduleDay", b =>
                 {
-                    b.HasOne("OldVikings.Api.Database.Entities.Player", "LeaderPlayer")
+                    b.HasOne("OldVikings.Api.Database.Entities.Player", "Leader1Player")
                         .WithMany()
-                        .HasForeignKey("LeaderPlayerId")
+                        .HasForeignKey("Leader1PlayerId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.HasOne("OldVikings.Api.Database.Entities.Player", "Leader2Player")
+                        .WithMany()
+                        .HasForeignKey("Leader2PlayerId")
                         .OnDelete(DeleteBehavior.NoAction);
 
                     b.HasOne("OldVikings.Api.Database.Entities.WeeklySchedule", "Schedule")
@@ -430,16 +445,25 @@ namespace OldVikings.Api.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("OldVikings.Api.Database.Entities.Player", "VipPlayer")
+                    b.HasOne("OldVikings.Api.Database.Entities.Player", "Vip1Player")
                         .WithMany()
-                        .HasForeignKey("VipPlayerId")
+                        .HasForeignKey("Vip1PlayerId")
                         .OnDelete(DeleteBehavior.NoAction);
 
-                    b.Navigation("LeaderPlayer");
+                    b.HasOne("OldVikings.Api.Database.Entities.Player", "Vip2Player")
+                        .WithMany()
+                        .HasForeignKey("Vip2PlayerId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
+                    b.Navigation("Leader1Player");
+
+                    b.Navigation("Leader2Player");
 
                     b.Navigation("Schedule");
 
-                    b.Navigation("VipPlayer");
+                    b.Navigation("Vip1Player");
+
+                    b.Navigation("Vip2Player");
                 });
 
             modelBuilder.Entity("OldVikings.Api.Database.Entities.Player", b =>

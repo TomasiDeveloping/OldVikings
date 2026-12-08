@@ -1,0 +1,130 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-8 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="border-b border-amber-500/20 pb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black tracking-widest uppercase mb-2">
+        <span>🎖️</span> Command Hierarchy
+      </div>
+      <h2 class="text-3xl sm:text-4xl font-black font-cyber text-white uppercase tracking-wider">
+        R4 Leadership Portfolios
+      </h2>
+      <p class="text-slate-400 text-sm mt-1">Manage official alliance leadership roles and assigned active officers.</p>
+    </div>
+  </div>
+
+  <!-- Error Banner -->
+  @if (hasLoadError()) {
+    <div class="bg-rose-950/40 border border-rose-500/50 p-4 rounded-2xl flex items-center justify-between text-rose-300 font-mono text-xs shadow-lg">
+      <div class="flex items-center gap-3">
+        <span class="text-base">⚠️</span>
+        <span>Could not retrieve R4 role data from server.</span>
+      </div>
+      <button (click)="retryLoading()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl transition-all cursor-pointer shadow">
+        Retry Connection
+      </button>
+    </div>
+  }
+
+  <!-- Loading State -->
+  @if (isLoading()) {
+    <div class="flex flex-col items-center justify-center py-20 space-y-4">
+      <div class="w-12 h-12 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin"></div>
+      <p class="text-xs font-mono text-amber-400 uppercase tracking-widest animate-pulse">Loading R4 roster...</p>
+    </div>
+  } @else {
+
+    <!-- Roles Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      @for (role of roles(); track role.roleName) {
+        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 backdrop-blur-md flex flex-col justify-between shadow-xl transition-all hover:border-amber-500/40 relative overflow-hidden group">
+
+          <div class="space-y-4">
+            <!-- Header with Image & Title -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-slate-950 border border-slate-800 flex items-center justify-center overflow-hidden shadow-inner shrink-0 group-hover:border-amber-500/50 transition-colors">
+                  <img [src]="getRoleImageUrl(role.roleName)" [alt]="role.roleName" class="w-6 h-6 object-contain" />
+                </div>
+                <div>
+                  <h3 class="text-lg font-bold text-white uppercase tracking-wide">
+                    {{ role.roleName }}
+                  </h3>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-slate-600">#{{ $index + 1 }}</span>
+            </div>
+
+            <!-- Description -->
+            <p class="text-xs text-slate-400 leading-relaxed pl-13">
+              {{ getRoleDescription(role.roleName) }}
+            </p>
+          </div>
+
+          <!-- Prominent Officer Display Box -->
+          <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between gap-4">
+            <div class="flex-1 bg-slate-950/80 border border-slate-800/80 rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <span class="block text-[10px] font-mono text-amber-400/80 uppercase tracking-widest">Assigned Officer</span>
+                <span class="text-base font-black font-cyber tracking-wide text-white mt-0.5 block">
+                  {{ role.playerName || 'Unassigned' }}
+                </span>
+              </div>
+
+              <button
+                (click)="openEditModal(role)"
+                class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-lg shadow-amber-500/20 shrink-0">
+                {{ role.playerName ? 'Change Officer' : 'Assign Officer' }}
+              </button>
+            </div>
+          </div>
+
+        </div>
+      }
+    </div>
+
+  }
+</div>
+
+<!-- Edit Modal -->
+@if (selectedRole()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6">
+
+      <div>
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-400 text-[10px] font-black tracking-widest uppercase mb-1">
+          Portfolio Assignment
+        </div>
+        <h3 class="text-xl font-bold text-white uppercase tracking-wide flex items-center gap-2">
+          <img [src]="getRoleImageUrl(selectedRole()?.roleName ?? '')" class="w-5 h-5 object-contain" />
+          <span>{{ selectedRole()?.roleName }}</span>
+        </h3>
+        <p class="text-xs text-slate-400 mt-1">Update the officer holding this position.</p>
+      </div>
+
+      <div class="space-y-2">
+        <label class="block text-xs font-mono text-slate-400 uppercase tracking-wider">Player Name</label>
+        <input
+          type="text"
+          [(ngModel)]="inputPlayerName"
+          placeholder="Enter player name..."
+          class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500 transition-colors" />
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          (click)="closeModal()"
+          class="px-4 py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white hover:bg-slate-800 transition-all cursor-pointer">
+          Cancel
+        </button>
+        <button
+          (click)="saveAssignment()"
+          [disabled]="isSaving()"
+          class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-bold text-xs uppercase tracking-wider rounded-xl transition-all cursor-pointer shadow-lg shadow-amber-500/20">
+          {{ isSaving() ? 'Saving...' : 'Save Assignment' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

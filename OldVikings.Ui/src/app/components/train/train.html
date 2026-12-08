@@ -1,0 +1,403 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-6 sm:space-y-10 relative z-10 text-white overflow-x-hidden">
+
+  <!-- ========================================== -->
+  <!-- HERO HEADER & TITEL                        -->
+  <!-- ========================================== -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>🚂</span> Train Depot
+    </div>
+
+    <h2 class="text-3xl sm:text-4xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 uppercase tracking-wider mb-4">
+      {{ 'Train.Title' | translate }}
+    </h2>
+
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'Train.Intro.Description' | translate }}
+    </p>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- PLAYER REGISTRATION SECTION (ZUG-FLAIR)    -->
+  <!-- ========================================== -->
+  <div class="relative bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+
+    <!-- Section Header -->
+    <div class="flex items-center gap-3 pb-4 border-b border-slate-800/80">
+      <div class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-lg shadow-md shadow-cyan-500/10">
+        🚆
+      </div>
+      <div>
+        <h3 class="text-base sm:text-lg font-black text-white uppercase tracking-wider font-cyber">
+          {{ 'Train.Register.Title' | translate }}
+        </h3>
+        <p class="text-xs text-slate-400">{{ 'Train.Register.Description' | translate }}</p>
+      </div>
+    </div>
+
+    @if (players().length > 0 && !loadPlayerError()) {
+      <div class="space-y-4">
+
+        <!-- TRIGGER BUTTON & RESET -->
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            (click)="toggle()"
+            class="w-full bg-slate-950/80 border border-slate-800 hover:border-cyan-500/50 rounded-xl p-4 text-white flex items-center justify-between transition-all shadow-lg cursor-pointer group">
+
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="w-10 h-10 rounded-lg bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-mono font-bold text-xs shrink-0 group-hover:scale-105 transition-transform">
+                {{ selectedPlayer() ? selectedPlayer()!.displayName[0] : '🚂' }}
+              </div>
+              <div class="text-left min-w-0">
+                <div class="text-[10px] uppercase font-mono font-semibold tracking-wider text-cyan-400 mb-0.5">{{ 'Train.Register.Dropdown.Role' | translate }}</div>
+                <div class="text-xs sm:text-sm font-bold text-slate-100 truncate">
+                  {{ selectedPlayer() ? selectedPlayer()!.displayName : ('Train.Register.Dropdown.Title' | translate) }}
+                </div>
+              </div>
+            </div>
+
+            <div class="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 group-hover:text-cyan-400 group-hover:border-cyan-500/40 transition-transform duration-300 shrink-0"
+                 [class.rotate-180]="open()">
+              <span class="text-xs block">↓</span>
+            </div>
+          </button>
+
+          <!-- Abwählen-Button (Reset) -->
+          @if (selectedPlayer()) {
+            <button
+              type="button"
+              (click)="selectPlayer(null)"
+              class="h-[64px] px-4 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-red-500/50 hover:bg-red-500/10 text-slate-400 hover:text-red-400 text-xs font-mono transition-all flex flex-col items-center justify-center gap-1 shrink-0 cursor-pointer shadow-md"
+              [title]="'Train.Register.Reset.Title' | translate">
+              <i class="bi bi-x-lg text-xs"></i>
+              <span class="text-[9px] uppercase tracking-wider font-bold">{{ 'Train.Register.Reset.Label' | translate }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- DROPDOWN CONTENT -->
+        @if (open()) {
+          <div class="bg-slate-950 border border-cyan-500/40 rounded-xl p-4 shadow-2xl backdrop-blur-2xl space-y-3 animate-in fade-in zoom-in-95 duration-150">
+
+            <!-- Live Search Input -->
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-cyan-400">
+                <i class="bi bi-search text-xs"></i>
+              </span>
+              <input
+                type="text"
+                class="w-full bg-slate-900 border border-slate-800 rounded-xl pl-10 pr-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 shadow-inner"
+                [placeholder]="'Train.Register.Dropdown.Search' | translate"
+                [ngModel]="query()"
+                (ngModelChange)="query.set($event)"
+                autofocus
+              />
+            </div>
+
+            <!-- Spieler-Liste -->
+            <div class="max-h-64 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
+              @for (player of filteredPlayers(); track player.id) {
+                <button
+                  type="button"
+                  (click)="player.approved && selectPlayer(player)"
+                  [disabled]="!player.approved"
+                  class="w-full text-left p-3 rounded-xl transition-all border flex items-center justify-between cursor-pointer group"
+                  [ngClass]="{
+                    'bg-cyan-500/15 border-cyan-500/60 shadow-md': selectedPlayer()?.id === player.id,
+                    'bg-slate-900/60 border-slate-800 hover:bg-slate-900 hover:border-cyan-500/30': selectedPlayer()?.id !== player.id && player.approved,
+                    'bg-slate-950/40 border-slate-900/50 opacity-40 cursor-not-allowed': !player.approved
+                  }">
+
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 text-cyan-300 font-mono font-bold flex items-center justify-center text-xs shrink-0">
+                      {{ player.displayName[0] }}
+                    </div>
+                    <div class="min-w-0">
+                      <div class="font-bold text-white text-xs truncate">{{ player.displayName }}</div>
+                      <div class="text-[9px] text-slate-400 font-mono uppercase">ID: {{ player.id | slice:0:8 }}...</div>
+                    </div>
+                  </div>
+
+                  <div class="shrink-0 ml-2">
+                    @if (!player.approved) {
+                      <span class="px-2.5 py-1 rounded-md text-[9px] font-mono font-extrabold uppercase bg-red-500/15 border border-red-500/30 text-red-400">Locked</span>
+                    } @else if (player.registered) {
+                      <span class="px-2.5 py-1 rounded-md text-[9px] font-mono font-extrabold uppercase bg-emerald-500/15 border border-emerald-500/30 text-emerald-400">Boarded</span>
+                    } @else {
+                      <span class="px-2.5 py-1 rounded-md text-[9px] font-mono font-extrabold uppercase bg-slate-800/80 border border-slate-700 text-slate-300">Available</span>
+                    }
+                  </div>
+                </button>
+              }
+
+              @if (filteredPlayers().length === 0) {
+                <div class="text-center py-6 text-slate-400 text-xs font-mono bg-slate-900/40 rounded-xl border border-slate-800/80">
+                  <i class="bi bi-exclamation-circle text-base text-cyan-400 block mb-1"></i>
+                  {{ 'Train.Register.Dropdown.NotFound' | translate }}
+                </div>
+              }
+            </div>
+          </div>
+        }
+
+        <!-- Submit Button -->
+        <button
+          type="button"
+          [disabled]="!selectedPlayer()"
+          (click)="submitApplication()"
+          class="w-full py-3.5 px-6 rounded-xl font-mono font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2.5 transition-all shadow-lg cursor-pointer"
+          [ngClass]="{
+            'bg-gradient-to-r from-cyan-500 via-blue-500 to-indigo-600 text-white shadow-cyan-500/20 hover:opacity-95 hover:scale-[1.01] active:scale-[0.99]': selectedPlayer(),
+            'bg-slate-950/60 text-slate-600 border border-slate-800/80 cursor-not-allowed': !selectedPlayer()
+          }">
+          <span class="text-xs">🎫</span>
+          {{ 'Train.Register.Button' | translate }}
+          @if (selectedPlayer()) {
+            <span class="text-cyan-200">({{ selectedPlayer()!.displayName }})</span>
+          }
+        </button>
+
+      </div>
+    } @else if (loadPlayerError()) {
+      <div class="text-center py-10 text-slate-400 space-y-2">
+        <i class="bi bi-exclamation-triangle-fill text-2xl text-red-400 block"></i>
+        <div class="font-bold text-white text-xs">{{ 'Train.Register.Error.Title' | translate }}</div>
+        <div class="text-[11px] text-slate-500">{{ 'Train.Register.Error.Description' | translate }}</div>
+      </div>
+    }
+  </div>
+
+  <!-- ========================================== -->
+  <!-- SCHEDULE & WEEKLY PLAN SEKTIONEN           -->
+  <!-- ========================================== -->
+  <app-next-train-week></app-next-train-week>
+
+  @if (weekPlan() && !loadCurrentWeekError()) {
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl">
+      <app-train-week-plan [weekPlan]="weekPlan()!"></app-train-week-plan>
+    </div>
+  } @else if (loadCurrentWeekError()) {
+    <div class="p-6 text-center rounded-2xl bg-slate-900/50 border border-slate-800 text-slate-400 text-xs font-mono">
+      <i class="bi bi-exclamation-circle text-lg text-red-400 block mb-1"></i>
+      {{ 'Train.WeekPlan.Error.Title' | translate }}
+    </div>
+  } @else {
+    <div class="p-6 text-center rounded-2xl bg-slate-900/50 border border-slate-800 text-slate-400 text-xs font-mono">
+      <i class="bi bi-info-circle text-lg text-cyan-400 block mb-1"></i>
+      {{ 'Train.WeekPlan.NoPlan.Title' | translate }}
+    </div>
+  }
+
+  <!-- ========================================== -->
+  <!-- HISTORY CARD                               -->
+  <!-- ========================================== -->
+  <div class="flex justify-center">
+    <div
+      [routerLink]="['/train-history']"
+      class="w-full max-w-sm p-4 sm:p-5 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 text-center cursor-pointer transition-all duration-300 hover:scale-[1.01] shadow-xl backdrop-blur-sm group">
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform shadow-md shadow-cyan-500/10 shrink-0">
+          <span class="text-base">📜</span>
+        </div>
+        <div class="text-left min-w-0">
+          <div class="font-black text-xs sm:text-sm text-white uppercase tracking-wider font-cyber group-hover:text-cyan-300 transition-colors truncate">
+            {{ 'Train.History.Title' | translate }}
+          </div>
+          <div class="text-[10px] sm:text-xs text-slate-400 truncate mt-0.5">
+            {{ 'Train.History.Description' | translate }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- INSTRUCTIONS & GUIDE CARD                  -->
+  <!-- ========================================== -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl space-y-6">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+      <div class="flex items-center gap-4">
+        <div class="w-11 h-11 bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 rounded-xl flex items-center justify-center text-cyan-400 shadow-lg shadow-cyan-500/10 shrink-0">
+          <span class="text-base">📖</span>
+        </div>
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-white uppercase tracking-wider font-cyber mb-0.5">
+            {{ 'Train.Instructions.MainTitle' | translate }}
+          </h3>
+          <span class="text-xs text-slate-400 font-mono">{{ 'Train.Instructions.Subtitle' | translate }}</span>
+        </div>
+      </div>
+      <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono font-bold uppercase tracking-widest shadow-inner">
+      Guide
+    </span>
+    </div>
+
+    <!-- Content-Bereich -->
+    <div class="space-y-6 text-slate-300 text-xs sm:text-sm">
+
+      <!-- YouTube Video (Modern eingerahmt) -->
+      <div class="relative group">
+        <div class="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 to-blue-500/20 rounded-2xl blur-sm opacity-75 group-hover:opacity-100 transition duration-300 pointer-events-none"></div>
+        <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 shadow-2xl bg-slate-950">
+          <iframe
+            src="https://www.youtube.com/embed/fsxLaj-mxBI"
+            title="YouTube Tutorial"
+            class="w-full h-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Einleitender Beschreibungstext -->
+      <div class="p-4 rounded-xl bg-cyan-500/5 border border-cyan-500/20 text-cyan-200 leading-relaxed font-medium text-xs sm:text-sm shadow-inner"
+           [innerHTML]="'Train.Instructions.Description' | translate">
+      </div>
+
+      <!-- Grid für die 4 Guide-Schritte -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+
+        <!-- Step 1: Get & Save a Train -->
+        <div class="bg-slate-950/70 border border-slate-800/90 hover:border-cyan-500/30 rounded-xl p-5 space-y-3 transition-all shadow-md group">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold text-xs shrink-0">
+              01
+            </div>
+            <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-wider font-cyber group-hover:text-cyan-300 transition-colors">
+              {{ 'Train.Instructions.Step1.Title' | translate }}
+            </h4>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed pl-2">
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step1.Bullet1' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step1.Bullet2' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step1.Bullet3' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step1.Bullet4' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step1.Bullet5' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 2: Invite a VIP Guest -->
+        <div class="bg-slate-950/70 border border-slate-800/90 hover:border-amber-500/30 rounded-xl p-5 space-y-3 transition-all shadow-md group">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono font-bold text-xs shrink-0">
+              02
+            </div>
+            <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-wider font-cyber group-hover:text-amber-300 transition-colors">
+              {{ 'Train.Instructions.Step2.Title' | translate }}
+            </h4>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed pl-2">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet1' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet2' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet3' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet4' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet5' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step2.Bullet6' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 3: Select a VIP & Set the Time -->
+        <div class="bg-slate-950/70 border border-slate-800/90 hover:border-cyan-500/30 rounded-xl p-5 space-y-3 transition-all shadow-md group">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono font-bold text-xs shrink-0">
+              03
+            </div>
+            <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-wider font-cyber group-hover:text-cyan-300 transition-colors">
+              {{ 'Train.Instructions.Step3.Title' | translate }}
+            </h4>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed pl-2">
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step3.Bullet1' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step3.Bullet2' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step3.Bullet3' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-cyan-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step3.Bullet4' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Step 4: Teamwork & Chat Tips -->
+        <div class="bg-slate-950/70 border border-slate-800/90 hover:border-amber-500/30 rounded-xl p-5 space-y-3 transition-all shadow-md group">
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono font-bold text-xs shrink-0">
+              04
+            </div>
+            <h4 class="font-black text-white text-xs sm:text-sm uppercase tracking-wider font-cyber group-hover:text-amber-300 transition-colors">
+              {{ 'Train.Instructions.Step4.Title' | translate }}
+            </h4>
+          </div>
+          <ul class="space-y-2 text-xs text-slate-300 leading-relaxed pl-2">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step4.Bullet1' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step4.Bullet2' | translate }}</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-400 shrink-0">▪</span>
+              <span>{{ 'Train.Instructions.Step4.Bullet3' | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Outro / Schlusswort -->
+      <div class="text-center pt-2">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono font-bold text-cyan-300 shadow-inner">
+          <span>🚆</span> {{ 'Train.Instructions.Footer' | translate }}
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,495 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="text-center space-y-4">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase backdrop-blur-md">
+      <span>🦸‍♂️</span> {{ 'HeroGuide.Badge' | translate }}
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider">
+      {{ 'HeroGuide.Title' | translate }}
+    </h2>
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'HeroGuide.Subtitle' | translate }}
+    </p>
+  </div>
+
+  <!-- How Heroes Work -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 space-y-6 backdrop-blur-md">
+    <div class="space-y-3">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono uppercase tracking-widest">
+        <span>📖</span> {{ 'HeroGuide.HowItWorks.Badge' | translate }}
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-black font-cyber text-white">
+        {{ 'HeroGuide.HowItWorks.Title' | translate }}
+      </h3>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        {{ 'HeroGuide.HowItWorks.Subtitle' | translate }}
+      </p>
+    </div>
+
+    <!-- Core Attributes -->
+    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+      <li class="flex items-start gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <span class="text-cyan-400 text-lg">⚔️</span>
+        <div><strong>{{ 'HeroGuide.HowItWorks.Stat1Title' | translate }}:</strong> {{ 'HeroGuide.HowItWorks.Stat1Desc' | translate }}</div>
+      </li>
+      <li class="flex items-start gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <span class="text-cyan-400 text-lg">⚡</span>
+        <div><strong>{{ 'HeroGuide.HowItWorks.Stat2Title' | translate }}:</strong> {{ 'HeroGuide.HowItWorks.Stat2Desc' | translate }}</div>
+      </li>
+      <li class="flex items-start gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <span class="text-cyan-400 text-lg">🛡️</span>
+        <div><strong>{{ 'HeroGuide.HowItWorks.Stat3Title' | translate }}:</strong> {{ 'HeroGuide.HowItWorks.Stat3Desc' | translate }}</div>
+      </li>
+      <li class="flex items-start gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
+        <span class="text-cyan-400 text-lg">🎯</span>
+        <div><strong>{{ 'HeroGuide.HowItWorks.Stat4Title' | translate }}:</strong> {{ 'HeroGuide.HowItWorks.Stat4Desc' | translate }}</div>
+      </li>
+    </ul>
+
+    <!-- Hero Rarities Table -->
+    <div class="space-y-3 pt-2">
+      <h4 class="text-lg font-bold font-cyber text-cyan-400">{{ 'HeroGuide.HowItWorks.TableTitle' | translate }}</h4>
+      <div class="overflow-x-auto rounded-xl border border-slate-800">
+        <table class="w-full text-left text-xs sm:text-sm text-slate-300">
+          <thead class="bg-slate-900 text-cyan-400 font-mono text-xs uppercase border-b border-slate-800">
+          <tr>
+            <th class="p-3">{{ 'HeroGuide.HowItWorks.TableCol1' | translate }}</th>
+            <th class="p-3">{{ 'HeroGuide.HowItWorks.TableCol2' | translate }}</th>
+            <th class="p-3">{{ 'HeroGuide.HowItWorks.TableCol3' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 bg-slate-900/40">
+          <tr>
+            <td class="p-3 font-bold text-amber-400">UR (Ultra Rare)</td>
+            <td class="p-3">{{ 'HeroGuide.HowItWorks.URPower' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'HeroGuide.HowItWorks.URAvail' | translate }}</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold text-purple-400">SSR</td>
+            <td class="p-3">{{ 'HeroGuide.HowItWorks.SSRPower' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'HeroGuide.HowItWorks.SSRAvail' | translate }}</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-bold text-blue-400">SR</td>
+            <td class="p-3">{{ 'HeroGuide.HowItWorks.SRPower' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'HeroGuide.HowItWorks.SRAvail' | translate }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Keep in Mind Box -->
+    <div class="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30 text-amber-200 text-xs sm:text-sm flex items-start gap-3">
+      <span class="text-xl">⚠️</span>
+      <p><strong>{{ 'HeroGuide.HowItWorks.NoteTitle' | translate }}:</strong> {{ 'HeroGuide.HowItWorks.NoteDesc' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Detailed Hero Breakdowns -->
+  <div class="space-y-6">
+    <h3 class="text-2xl font-bold font-cyber text-cyan-400">🔍 {{ 'HeroGuide.Breakdowns.Title' | translate }}</h3>
+
+    <!-- Kimberly -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Kimberly <span class="text-xs font-mono px-2 py-0.5 bg-cyan-500/20 text-cyan-300 rounded ml-2">{{ 'HeroGuide.Heroes.Kimberly.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Kimberly.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Dominant' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Kimberly.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Kimberly.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Kimberly.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Kimberly.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Kimberly.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Kimberly.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Kimberly.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Kimberly.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-cyan-950/20 border border-cyan-500/20 rounded-xl text-xs text-cyan-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Kimberly.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- DVA -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">DVA <span class="text-xs font-mono px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded ml-2">{{ 'HeroGuide.Heroes.DVA.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.DVA.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Dominant' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.DVA.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.DVA.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.DVA.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.DVA.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.DVA.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.DVA.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.DVA.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.DVA.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-blue-950/20 border border-blue-500/20 rounded-xl text-xs text-blue-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.DVA.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Murphy -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Murphy <span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded ml-2">{{ 'HeroGuide.Heroes.Murphy.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Murphy.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Exceptional' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Murphy.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Murphy.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Murphy.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Murphy.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Murphy.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Murphy.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Murphy.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Murphy.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-slate-800/50 border border-slate-700 rounded-xl text-xs text-slate-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Murphy.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Williams -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Williams <span class="text-xs font-mono px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded ml-2">{{ 'HeroGuide.Heroes.Williams.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Williams.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Critical' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Williams.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Williams.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Williams.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Williams.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Williams.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Williams.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-emerald-950/20 border border-emerald-500/20 rounded-xl text-xs text-emerald-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Williams.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Tesla -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Tesla <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.Tesla.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Tesla.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Dominant' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Tesla.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Tesla.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Tesla.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Tesla.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Tesla.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Tesla.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Tesla.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Tesla.Bullet4Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Tesla.Bullet5Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Tesla.Bullet5Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Tesla.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Marshall -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Marshall <span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded ml-2">{{ 'HeroGuide.Heroes.Marshall.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Marshall.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Marshall.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Marshall.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Marshall.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Marshall.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Marshall.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Marshall.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Marshall.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Marshall.Bullet4Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Marshall.Bullet5Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Marshall.Bullet5Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-amber-950/20 border border-amber-500/20 rounded-xl text-xs text-amber-300">
+        ⚠️ <strong>{{ 'HeroGuide.Common.Positioning' | translate }}:</strong> {{ 'HeroGuide.Heroes.Marshall.Positioning' | translate }}
+      </div>
+    </div>
+
+    <!-- Stetmann -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Stetmann <span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded ml-2">{{ 'HeroGuide.Heroes.Stetmann.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Stetmann.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Stetmann.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Stetmann.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Stetmann.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Stetmann.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Stetmann.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Stetmann.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-slate-800/50 border border-slate-700 rounded-xl text-xs text-slate-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Stetmann.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Schuyler -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Schuyler <span class="text-xs font-mono px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded ml-2">{{ 'HeroGuide.Heroes.Schuyler.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Schuyler.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Schuyler.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Schuyler.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Schuyler.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Schuyler.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Schuyler.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Schuyler.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-blue-950/20 border border-blue-500/20 rounded-xl text-xs text-blue-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Schuyler.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Morrison -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Morrison <span class="text-xs font-mono px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded ml-2">{{ 'HeroGuide.Heroes.Morrison.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Morrison.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Morrison.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Morrison.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Morrison.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Morrison.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Morrison.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Morrison.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-blue-950/20 border border-blue-500/20 rounded-xl text-xs text-blue-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Morrison.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Lucius -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Lucius <span class="text-xs font-mono px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded ml-2">{{ 'HeroGuide.Heroes.Lucius.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Lucius.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Lucius.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Lucius.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Lucius.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Lucius.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Lucius.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Lucius.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-blue-950/20 border border-blue-500/20 rounded-xl text-xs text-blue-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Lucius.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- McGregor -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">McGregor <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.McGregor.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.McGregor.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.McGregor.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.McGregor.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.McGregor.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.McGregor.Bullet2Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.McGregor.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Fiona -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Fiona <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.Fiona.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Fiona.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Dominant' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Fiona.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Fiona.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Fiona.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Fiona.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Fiona.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Fiona.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Fiona.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Fiona.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Fiona.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Mason -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Mason <span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded ml-2">{{ 'HeroGuide.Heroes.Mason.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Mason.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Mason.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Mason.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Mason.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Mason.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Mason.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Mason.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Mason.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Mason.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-slate-800/50 border border-slate-700 rounded-xl text-xs text-slate-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Mason.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Carlie -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Carlie <span class="text-xs font-mono px-2 py-0.5 bg-blue-500/20 text-blue-300 rounded ml-2">{{ 'HeroGuide.Heroes.Carlie.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Carlie.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Essential' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Carlie.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Carlie.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Carlie.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Carlie.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Carlie.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Carlie.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Carlie.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Carlie.Bullet4Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Carlie.Bullet5Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Carlie.Bullet5Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-blue-950/20 border border-blue-500/20 rounded-xl text-xs text-blue-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Carlie.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Scarlett -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Scarlett <span class="text-xs font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded ml-2">{{ 'HeroGuide.Heroes.Scarlett.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Scarlett.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Scarlett.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Scarlett.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Scarlett.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Scarlett.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Scarlett.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Scarlett.Bullet3Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Scarlett.Bullet4Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Scarlett.Bullet4Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-slate-800/50 border border-slate-700 rounded-xl text-xs text-slate-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Scarlett.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Monica -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Monica <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.Monica.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Monica.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Monica.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Monica.Bullet1Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Monica.Bullet2Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Monica.Bullet2Desc' | translate }}</li>
+          <li><strong>{{ 'HeroGuide.Heroes.Monica.Bullet3Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Monica.Bullet3Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Monica.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Adam -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Adam <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.Adam.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Adam.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Adam.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Adam.Bullet1Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Adam.Investment' | translate }}
+      </div>
+    </div>
+
+    <!-- Swift -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 space-y-4">
+      <div>
+        <h4 class="text-xl font-bold text-white">Swift <span class="text-xs font-mono px-2 py-0.5 bg-purple-500/20 text-purple-300 rounded ml-2">{{ 'HeroGuide.Heroes.Swift.Badge' | translate }}</span></h4>
+        <p class="text-sm text-slate-300 mt-1">{{ 'HeroGuide.Heroes.Swift.Desc' | translate }}</p>
+      </div>
+      <div class="text-xs text-slate-300 space-y-2">
+        <p><strong>{{ 'HeroGuide.Common.Valuable' | translate }}:</strong></p>
+        <ul class="list-disc list-inside space-y-1 text-slate-400">
+          <li><strong>{{ 'HeroGuide.Heroes.Swift.Bullet1Title' | translate }}</strong> — {{ 'HeroGuide.Heroes.Swift.Bullet1Desc' | translate }}</li>
+        </ul>
+      </div>
+      <div class="p-3 bg-purple-950/20 border border-purple-500/20 rounded-xl text-xs text-purple-300">
+        🎯 <strong>{{ 'HeroGuide.Common.Investment' | translate }}:</strong> {{ 'HeroGuide.Heroes.Swift.Investment' | translate }}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- The Investment Rule -->
+  <div class="bg-gradient-to-br from-slate-900/90 via-cyan-950/30 to-slate-900/90 border border-cyan-500/40 rounded-2xl p-6 sm:p-8 space-y-6 shadow-xl shadow-cyan-950/20 backdrop-blur-md">
+    <div class="space-y-2">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-mono uppercase tracking-widest">
+        <span>⚙️</span> {{ 'HeroGuide.InvestmentRule.Badge' | translate }}
+      </div>
+      <h3 class="text-2xl sm:text-3xl font-black font-cyber text-white">
+        {{ 'HeroGuide.InvestmentRule.Title' | translate }}
+      </h3>
+      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+        {{ 'HeroGuide.InvestmentRule.Subtitle' | translate }}
+      </p>
+    </div>
+
+    <!-- Highlight Box -->
+    <div class="p-4 rounded-xl bg-cyan-950/40 border border-cyan-500/30 text-cyan-200 text-sm font-medium flex items-start gap-3">
+      <span class="text-xl">💡</span>
+      <p>{{ 'HeroGuide.InvestmentRule.Highlight' | translate }}</p>
+    </div>
+
+    <div class="space-y-4">
+      <h4 class="text-lg font-bold font-cyber text-cyan-400">{{ 'HeroGuide.InvestmentRule.WhyTitle' | translate }}</h4>
+      <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+        {{ 'HeroGuide.InvestmentRule.WhyDesc' | translate }}
+      </p>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-300">
+        <li class="flex items-start gap-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-cyan-400 font-bold">•</span>
+          <span>{{ 'HeroGuide.InvestmentRule.Point1' | translate }}</span>
+        </li>
+        <li class="flex items-start gap-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-cyan-400 font-bold">•</span>
+          <span>{{ 'HeroGuide.InvestmentRule.Point2' | translate }}</span>
+        </li>
+        <li class="flex items-start gap-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-cyan-400 font-bold">•</span>
+          <span>{{ 'HeroGuide.InvestmentRule.Point3' | translate }}</span>
+        </li>
+        <li class="flex items-start gap-2 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+          <span class="text-cyan-400 font-bold">•</span>
+          <span>{{ 'HeroGuide.InvestmentRule.Point4' | translate }}</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-700 text-slate-300 text-xs sm:text-sm leading-relaxed">
+      <strong>{{ 'HeroGuide.InvestmentRule.ResultPrefix' | translate }}:</strong> {{ 'HeroGuide.InvestmentRule.ResultText' | translate }}
+    </div>
+  </div>
+
+</div>

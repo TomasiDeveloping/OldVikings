@@ -13,14 +13,24 @@ public class WeeklyScheduleDayConfiguration : IEntityTypeConfiguration<WeeklySch
         builder.Property(x => x.Date)
             .IsRequired();
 
-        builder.HasOne(d => d.LeaderPlayer)
+        builder.HasOne(d => d.Leader1Player)
             .WithMany()
-            .HasForeignKey(d => d.LeaderPlayerId)
+            .HasForeignKey(d => d.Leader1PlayerId)
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasOne(d => d.VipPlayer)
+        builder.HasOne(d => d.Leader2Player)
             .WithMany()
-            .HasForeignKey(d => d.VipPlayerId)
+            .HasForeignKey(d => d.Leader2PlayerId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.HasOne(d => d.Vip1Player)
+            .WithMany()
+            .HasForeignKey(d => d.Vip1PlayerId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.HasOne(d => d.Vip2Player)
+            .WithMany()
+            .HasForeignKey(d => d.Vip2PlayerId)
             .OnDelete(DeleteBehavior.NoAction);
 
         builder.HasOne(d => d.Schedule)

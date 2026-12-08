@@ -112,7 +112,7 @@ namespace OldVikings.Api.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_WeeklyScheduleDays_LeaderPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "LeaderPlayerId");
+                column: "Leader1PlayerId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WeeklyScheduleDays_ScheduleId_Date",
@@ -123,7 +123,7 @@ namespace OldVikings.Api.Migrations
             migrationBuilder.CreateIndex(
                 name: "IX_WeeklyScheduleDays_VipPlayerId",
                 table: "WeeklyScheduleDays",
-                column: "VipPlayerId");
+                column: "Vip1PlayerId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WeeklySchedules_WeekStartDate",

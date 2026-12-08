@@ -118,7 +118,7 @@ public class PlayerRepository(OldVikingsContext dbContext) : IPlayerRepository
         var player = await dbContext.Players.FirstOrDefaultAsync(p => p.Id == playerId, cancellationToken);
 
         var vipDays = await dbContext.WeeklyScheduleDays.
-            Where(p => p.VipPlayerId == playerId)
+            Where(p => p.Vip1PlayerId == playerId)
             .ToListAsync(cancellationToken);
 
         if (player is null)
@@ -130,19 +130,19 @@ public class PlayerRepository(OldVikingsContext dbContext) : IPlayerRepository
         {
             foreach (var vipDay in vipDays)
             {
-                vipDay.VipPlayerId = null;
+                vipDay.Vip1PlayerId = null;
             }
         }
 
         var leaderDays = await dbContext.WeeklyScheduleDays
-            .Where(p => p.LeaderPlayerId == playerId)
+            .Where(p => p.Leader1PlayerId == playerId)
             .ToListAsync(cancellationToken);
 
         if (leaderDays.Count != 0)
         {
             foreach (var leaderDay in leaderDays)
             {
-                leaderDay.LeaderPlayerId = null;
+                leaderDay.Leader1PlayerId = null;
             }
         }
 

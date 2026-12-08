@@ -18,8 +18,10 @@ public class ScheduleRepository(OldVikingsContext dbContext) : IScheduleReposito
         {
             var lowerName = playerName.ToLower();
             query = query.Where(s => s.Days.Any(d =>
-                (d.LeaderPlayer.DisplayName.ToLower().Contains(lowerName) ||
-                 d.VipPlayer.DisplayName.ToLower().Contains(lowerName))));
+                (d.Leader1Player.DisplayName.ToLower().Contains(lowerName) ||
+                 d.Leader2Player.DisplayName.ToLower().Contains(lowerName) ||
+                 d.Vip1Player.DisplayName.ToLower().Contains(lowerName) ||
+                 d.Vip2Player.DisplayName.ToLower().Contains(lowerName))));
         }
 
         if (year.HasValue)
@@ -41,8 +43,10 @@ public class ScheduleRepository(OldVikingsContext dbContext) : IScheduleReposito
                     .Select(d => new WeeklyScheduleDayDto
                     {
                         Date = d.Date,
-                        LeaderPlayer = d.LeaderPlayer.DisplayName,
-                        VipPlayer = d.VipPlayer.DisplayName
+                        Leader1Player = d.Leader1Player.DisplayName,
+                        Leader2Player = d.Leader2Player.DisplayName,
+                        Vip1Player = d.Vip1Player.DisplayName,
+                        Vip2Player = d.Vip2Player.DisplayName
                     })
                     .ToList()
             })
@@ -67,8 +71,38 @@ public class ScheduleRepository(OldVikingsContext dbContext) : IScheduleReposito
                     .Select(d => new WeeklyScheduleDayDto
                     {
                         Date = d.Date,
-                        LeaderPlayer = d.LeaderPlayer.DisplayName,
-                        VipPlayer = d.VipPlayer.DisplayName
+                        Leader1Player = d.Leader1Player.DisplayName,
+                        Leader2Player = d.Leader2Player.DisplayName,
+                        Vip1Player = d.Vip1Player.DisplayName,
+                        Vip2Player = d.Vip2Player.DisplayName
+                    })
+                    .ToList()
+            })
+            .FirstOrDefaultAsync(cancellationToken);
+
+        return dto;
+    }
+
+    public async Task<WeeklyScheduleDto?> GetLatestWeekAsync(CancellationToken cancellationToken = default)
+    {
+        var dto = await dbContext.WeeklySchedules
+            .OrderByDescending(s => s.WeekStartDate)
+            .ThenByDescending(s => s.CreatedAt)
+            .ThenByDescending(s => s.Id)
+            .Select(s => new WeeklyScheduleDto
+            {
+                Id = s.Id,
+                CreatedAt = s.CreatedAt,
+                WeekStartDate = s.WeekStartDate,
+                Days = s.Days
+                    .OrderBy(d => d.Date) // Mo -> So
+                    .Select(d => new WeeklyScheduleDayDto
+                    {
+                        Date = d.Date,
+                        Leader1Player = d.Leader1Player.DisplayName,
+                        Leader2Player = d.Leader2Player.DisplayName,
+                        Vip1Player = d.Vip1Player.DisplayName,
+                        Vip2Player = d.Vip2Player.DisplayName
                     })
                     .ToList()
             })
@@ -93,8 +127,10 @@ public class ScheduleRepository(OldVikingsContext dbContext) : IScheduleReposito
                     .Select(d => new WeeklyScheduleDayDto
                     {
                         Date = d.Date,
-                        LeaderPlayer = d.LeaderPlayer.DisplayName,
-                        VipPlayer = d.VipPlayer.DisplayName
+                        Leader1Player = d.Leader1Player.DisplayName,
+                        Leader2Player = d.Leader2Player.DisplayName,
+                        Vip1Player = d.Vip1Player.DisplayName,
+                        Vip2Player = d.Vip2Player.DisplayName
                     })
                     .ToList()
             })

@@ -1,0 +1,256 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-8 relative z-10 text-white overflow-x-hidden">
+
+  <!-- HERO HEADER -->
+  <div class="relative text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md shadow-lg">
+      <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+      </svg>
+      Feedback Hub
+    </div>
+
+    <h2 class="text-3xl sm:text-4xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 uppercase tracking-wider mb-4">
+      {{ 'Feedback.PageTitle' | translate }}
+    </h2>
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'Feedback.PageSubtitle' | translate }}
+    </p>
+  </div>
+
+  <!-- FEEDBACK FORM CARD -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-md shadow-2xl">
+    <div class="flex items-center gap-3.5 mb-6 border-b border-slate-800/80 pb-4">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-md">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-black uppercase tracking-wider font-cyber">
+        {{ 'Feedback.Form.Title' | translate }}
+      </h3>
+    </div>
+
+    <!-- Info Banner -->
+    <div class="mb-6 p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 text-xs text-slate-300 space-y-1.5 font-mono">
+      <div class="flex items-center gap-2 text-cyan-400 font-bold uppercase tracking-wider">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>{{ 'Feedback.Form.InfoTitle' | translate }}</span>
+      </div>
+      <p class="text-slate-400 leading-relaxed">
+        {{ 'Feedback.Form.InfoDescription' | translate }}
+      </p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-5">
+
+      <!-- Title & Category Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Title -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">
+            {{ 'Feedback.Form.TitleLabel' | translate }} *
+          </label>
+          <input
+            type="text"
+            formControlName="title"
+            [placeholder]="'Feedback.Form.TitlePlaceholder' | translate"
+            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono">
+        </div>
+
+        <!-- Category -->
+        <div class="space-y-1.5">
+          <label class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">
+            {{ 'Feedback.Form.CategoryLabel' | translate }} *
+          </label>
+          <select
+            formControlName="category"
+            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono cursor-pointer">
+            <option [value]="0">{{ 'Feedback.Category.Improvement' | translate }}</option>
+            <option [value]="1">{{ 'Feedback.Category.Suggestion' | translate }}</option>
+            <option [value]="2">{{ 'Feedback.Category.Wish' | translate }}</option>
+            <option [value]="3">{{ 'Feedback.Category.EventIdea' | translate }}</option>
+            <option [value]="4">{{ 'Feedback.Category.RulesProcess' | translate }}</option>
+            <option [value]="5">{{ 'Feedback.Category.CommunicationTools' | translate }}</option>
+            <option [value]="6">{{ 'Feedback.Category.Complaint' | translate }}</option>
+            <option [value]="7">{{ 'Feedback.Category.Reclamation' | translate }}</option>
+            <option [value]="8">{{ 'Feedback.Category.Conflict' | translate }}</option>
+            <option [value]="9">{{ 'Feedback.Category.LeadershipFeedback' | translate }}</option>
+            <option [value]="99">{{ 'Feedback.Category.Other' | translate }}</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="space-y-1.5">
+        <label class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">
+          {{ 'Feedback.Form.MessageLabel' | translate }} *
+        </label>
+        <textarea
+          formControlName="message"
+          rows="4"
+          [placeholder]="'Feedback.Form.MessagePlaceholder' | translate"
+          class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono resize-y"></textarea>
+      </div>
+
+      <!-- Visibility & Display Name -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="space-y-1.5">
+          <label class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">
+            {{ 'Feedback.Form.VisibilityLabel' | translate }}
+          </label>
+          <select
+            formControlName="visibility"
+            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono cursor-pointer">
+            <option [value]="1">{{ 'Feedback.Form.OptionPublic' | translate }}</option>
+            <option [value]="2">{{ 'Feedback.Form.OptionPrivate' | translate }}</option>
+          </select>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="block text-xs font-mono font-bold text-slate-300 uppercase tracking-widest">
+            {{ 'Feedback.Form.DisplayNameLabel' | translate }}
+          </label>
+          <input
+            type="text"
+            formControlName="displayName"
+            [placeholder]="'Feedback.Form.DisplayNamePlaceholder' | translate"
+            class="w-full px-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono">
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="flex justify-end pt-2">
+        <button
+          type="submit"
+          [disabled]="form.invalid || isSubmitting()"
+          class="px-6 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-mono text-xs uppercase tracking-widest font-black shadow-xl shadow-cyan-500/20 transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2">
+          @if (isSubmitting()) {
+            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>Submitting...</span>
+          } @else {
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>{{ 'Feedback.Form.SubmitButton' | translate }}</span>
+          }
+        </button>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- STATUS FILTER PILLS & LIST CONTAINER -->
+  <div class="space-y-6 pt-4">
+    <div class="flex items-center justify-between flex-wrap gap-4 bg-slate-900/50 border border-slate-800 p-4 rounded-2xl backdrop-blur-md">
+      <div class="text-xs font-mono font-bold uppercase tracking-widest text-slate-400">
+        Filter by Status:
+      </div>
+      <!-- Status Pills -->
+      <div class="flex flex-wrap items-center gap-2">
+        @for (status of statuses; track status) {
+          <button
+            type="button"
+            (click)="toggleStatus(status)"
+            class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer border"
+            [class.bg-cyan-500]="statusFilterMap()[status]"
+            [class.text-slate-950]="statusFilterMap()[status]"
+            [class.border-cyan-400]="statusFilterMap()[status]"
+            [class.shadow-md]="statusFilterMap()[status]"
+            [class.shadow-cyan-500]="statusFilterMap()[status]"
+            [class.bg-slate-950]="!statusFilterMap()[status]"
+            [class.text-slate-400]="!statusFilterMap()[status]"
+            [class.border-slate-800]="!statusFilterMap()[status]"
+            [class.hover:text-white]="!statusFilterMap()[status]">
+          {{ 'Feedback.Status.' + status | translate }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- FEEDBACK LIST -->
+    <div class="space-y-4">
+      @if (loading()) {
+        <div class="p-12 text-center text-slate-400 font-mono text-xs">
+          {{ 'Feedback.Form.Loading' | translate }}
+        </div>
+      } @else if (items().length === 0) {
+        <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-12 text-center space-y-3 backdrop-blur-md shadow-xl">
+          <div class="flex justify-center mb-2">
+            <svg class="w-10 h-10 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+            </svg>
+          </div>
+          <div class="text-sm font-bold text-white uppercase tracking-wider font-cyber">
+            {{ 'Feedback.Empty.Title' | translate }}
+          </div>
+          <div class="text-xs text-slate-400 font-mono">
+            {{ 'Feedback.Empty.Description' | translate }}
+          </div>
+        </div>
+      } @else {
+        @for (item of items(); track item.id) {
+          <div
+            (click)="openDetail(item)"
+            class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-5 sm:p-6 backdrop-blur-md shadow-xl transition-all cursor-pointer group flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+
+            <!-- Main Content Area -->
+            <div class="space-y-3 min-w-0 flex-1">
+
+              <!-- Badges (Category & Status) -->
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold">
+                  {{ categoryKey(item.category) | translate }}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-950 border border-slate-800 text-slate-300 font-mono text-xs font-bold uppercase">
+                  {{ getStatusKey(item.status) | translate }}
+                </span>
+              </div>
+
+              <!-- Title & Message -->
+              <h4 class="text-base sm:text-lg font-bold text-white group-hover:text-cyan-400 transition-colors font-cyber truncate">
+                {{ item.title }}
+              </h4>
+              <p class="text-slate-400 text-xs sm:text-sm line-clamp-2 font-mono leading-relaxed">
+                {{ item.message }}
+              </p>
+
+              <!-- Meta Footer (User & Date - Gut sichtbar hervorgehoben) -->
+              <div class="flex items-center gap-2.5 flex-wrap text-xs sm:text-sm font-mono pt-3 border-t border-slate-800/60 mt-3">
+                <!-- User Pill -->
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-950 border border-slate-800/90 text-slate-200 font-medium">
+                  <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                  </svg>
+                  <span>{{ item.displayName || ('Feedback.Card.Anonymous' | translate) }}</span>
+                </div>
+
+                <!-- Date Pill -->
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-950 border border-slate-800/90 text-slate-300">
+                  <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 002-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <span>{{ item.createdAtUtc | date:'mediumDate' }}</span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Votes / Star Display (Read-Only) -->
+            <div class="flex items-center gap-2 self-end md:self-center shrink-0 px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-amber-400 font-mono text-xs font-bold">
+              <svg class="w-4 h-4 fill-amber-400" viewBox="0 0 24 24">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              <span>{{ item.votesCount || 0 }}</span>
+            </div>
+
+          </div>
+        }
+      }
+    </div>
+  </div>
+
+</div>
