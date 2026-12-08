@@ -31,12 +31,6 @@
   </ItemGroup>
 
   <ItemGroup>
-	  <ProjectReference Include="..\OldVikings.Ui\OldVikings.Ui.esproj">
-		  <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-	  </ProjectReference>
-  </ItemGroup>
-
-  <ItemGroup>
     <Folder Include="Properties\PublishProfiles\" />
     <Folder Include="wwwroot\" />
   </ItemGroup>
