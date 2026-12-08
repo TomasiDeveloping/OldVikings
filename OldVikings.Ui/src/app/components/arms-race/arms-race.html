@@ -1,0 +1,217 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>{{ 'ArmsRaceGuide.Badge' | translate }}</span>
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider mb-2">
+      {{ 'ArmsRaceGuide.Title' | translate }}
+    </h2>
+  </div>
+
+  <!-- What Is Arms Race? -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.WhatIs.Title' | translate }}</h3>
+    <p class="text-slate-300 leading-relaxed mb-4">
+      {{ 'ArmsRaceGuide.WhatIs.Desc1' | translate }}
+    </p>
+    <div class="bg-cyan-950/30 border border-cyan-500/30 p-4 rounded-xl text-xs text-cyan-200">
+      <strong class="font-bold block mb-1">{{ 'ArmsRaceGuide.WhatIs.AlwaysOnTitle' | translate }}</strong>
+      {{ 'ArmsRaceGuide.WhatIs.AlwaysOnDesc' | translate }}
+    </div>
+  </div>
+
+  <!-- Daily Structure -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Structure.Title' | translate }}</h3>
+    <p class="text-slate-300 text-sm mb-6">{{ 'ArmsRaceGuide.Structure.Desc' | translate }}</p>
+
+    <div class="overflow-x-auto mb-6">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+        <tr>
+          <th class="p-3 rounded-l-lg">{{ 'ArmsRaceGuide.Structure.ColSlot' | translate }}</th>
+          <th class="p-3 rounded-r-lg">{{ 'ArmsRaceGuide.Structure.ColTime' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs font-mono">
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot1' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time1' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot2' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time2' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot3' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time3' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot4' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time4' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot5' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time5' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Structure.Slot6' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Structure.Time6' | translate }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="text-slate-400 text-xs">{{ 'ArmsRaceGuide.Structure.Note' | translate }}</p>
+  </div>
+
+  <!-- The Five Phases -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'ArmsRaceGuide.Phases.Title' | translate }}</h3>
+    <p class="text-slate-300 text-sm">{{ 'ArmsRaceGuide.Phases.Desc' | translate }}</p>
+
+    <!-- Phase 1 -->
+    <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl">
+      <h4 class="text-lg font-bold text-cyan-300 mb-2">1. {{ 'ArmsRaceGuide.Phases.P1Title' | translate }}</h4>
+      <p class="text-xs text-slate-300 mb-2"><strong class="text-white">{{ 'ArmsRaceGuide.Phases.ScoreLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P1Score' | translate }}</p>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-400">{{ 'ArmsRaceGuide.Phases.StrategyLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P1Strategy' | translate }}</p>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl">
+      <h4 class="text-lg font-bold text-cyan-300 mb-2">2. {{ 'ArmsRaceGuide.Phases.P2Title' | translate }}</h4>
+      <p class="text-xs text-slate-300 mb-2"><strong class="text-white">{{ 'ArmsRaceGuide.Phases.ScoreLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P2Score' | translate }}</p>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-400">{{ 'ArmsRaceGuide.Phases.StrategyLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P2Strategy' | translate }}</p>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl">
+      <h4 class="text-lg font-bold text-cyan-300 mb-2">3. {{ 'ArmsRaceGuide.Phases.P3Title' | translate }}</h4>
+      <p class="text-xs text-slate-300 mb-2"><strong class="text-white">{{ 'ArmsRaceGuide.Phases.ScoreLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P3Score' | translate }}</p>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-400">{{ 'ArmsRaceGuide.Phases.StrategyLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P3Strategy' | translate }}</p>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl">
+      <h4 class="text-lg font-bold text-cyan-300 mb-2">4. {{ 'ArmsRaceGuide.Phases.P4Title' | translate }}</h4>
+      <p class="text-xs text-slate-300 mb-2"><strong class="text-white">{{ 'ArmsRaceGuide.Phases.ScoreLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P4Score' | translate }}</p>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-400">{{ 'ArmsRaceGuide.Phases.StrategyLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P4Strategy' | translate }}</p>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="bg-slate-800/40 border border-slate-700/50 p-5 rounded-xl">
+      <h4 class="text-lg font-bold text-cyan-300 mb-2">5. {{ 'ArmsRaceGuide.Phases.P5Title' | translate }}</h4>
+      <p class="text-xs text-slate-300 mb-2"><strong class="text-white">{{ 'ArmsRaceGuide.Phases.ScoreLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P5Score' | translate }}</p>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-400">{{ 'ArmsRaceGuide.Phases.StrategyLabel' | translate }}:</strong> {{ 'ArmsRaceGuide.Phases.P5Strategy' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- How Scoring Works & Daily Goal Chests -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Scoring Works -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Scoring.Title' | translate }}</h3>
+      <div class="overflow-x-auto mb-4">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+          <tr>
+            <th class="p-3 rounded-l-lg">{{ 'ArmsRaceGuide.Scoring.ColChest' | translate }}</th>
+            <th class="p-3 rounded-r-lg">{{ 'ArmsRaceGuide.Scoring.ColReward' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-xs font-mono">
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Scoring.Chest1Name' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Scoring.Chest1Reward' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Scoring.Chest2Name' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Scoring.Chest2Reward' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Scoring.Chest3Name' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Scoring.Chest3Reward' | translate }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">{{ 'ArmsRaceGuide.Scoring.Desc' | translate }}</p>
+    </div>
+
+    <!-- Daily Goal Chests -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.DailyGoals.Title' | translate }}</h3>
+      <ul class="space-y-3 text-xs text-slate-300 list-disc list-inside mb-4">
+        <li><strong class="text-white">{{ 'ArmsRaceGuide.DailyGoals.BronzeTitle' | translate }}</strong> {{ 'ArmsRaceGuide.DailyGoals.BronzeDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'ArmsRaceGuide.DailyGoals.SilverTitle' | translate }}</strong> {{ 'ArmsRaceGuide.DailyGoals.SilverDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'ArmsRaceGuide.DailyGoals.GoldTitle' | translate }}</strong> {{ 'ArmsRaceGuide.DailyGoals.GoldDesc' | translate }}</li>
+      </ul>
+      <p class="text-xs text-slate-400 leading-relaxed">{{ 'ArmsRaceGuide.DailyGoals.Desc' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Daily Ranking & Slot Swap Feature -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Daily Ranking -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Ranking.Title' | translate }}</h3>
+      <p class="text-xs text-slate-300 leading-relaxed mb-3">{{ 'ArmsRaceGuide.Ranking.Desc1' | translate }}</p>
+      <p class="text-xs text-slate-400 leading-relaxed">{{ 'ArmsRaceGuide.Ranking.Desc2' | translate }}</p>
+    </div>
+
+    <!-- Slot Swap Feature -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Swap.Title' | translate }}</h3>
+      <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside mb-4">
+        <li>{{ 'ArmsRaceGuide.Swap.Rule1' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Swap.Rule2' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Swap.Rule3' | translate }}</li>
+      </ul>
+      <p class="text-xs text-slate-400"><strong class="text-cyan-300">{{ 'ArmsRaceGuide.Swap.UseCasesTitle' | translate }}</strong> {{ 'ArmsRaceGuide.Swap.UseCasesDesc' | translate }}</p>
+    </div>
+
+  </div>
+
+  <!-- Optimisation Tips & Stockpiles -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Optimisation Tips -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.OptTips.Title' | translate }}</h3>
+      <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside mb-4">
+        <li>{{ 'ArmsRaceGuide.OptTips.T1' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.OptTips.T2' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.OptTips.T3' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.OptTips.T4' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.OptTips.T5' | translate }}</li>
+      </ul>
+      <p class="text-xs text-cyan-300 font-semibold">{{ 'ArmsRaceGuide.OptTips.VSCoord' | translate }}</p>
+    </div>
+
+    <!-- Stockpiles Table -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Stockpiles.Title' | translate }}</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+          <tr>
+            <th class="p-3 rounded-l-lg">{{ 'ArmsRaceGuide.Stockpiles.ColPhase' | translate }}</th>
+            <th class="p-3 rounded-r-lg">{{ 'ArmsRaceGuide.Stockpiles.ColStock' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-xs font-mono">
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Stockpiles.Phase1' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Stockpiles.Stock1' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Stockpiles.Phase2' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Stockpiles.Stock2' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Stockpiles.Phase3' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Stockpiles.Stock3' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Stockpiles.Phase4' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Stockpiles.Stock4' | translate }}</td></tr>
+          <tr><td class="p-3 font-semibold text-white">{{ 'ArmsRaceGuide.Stockpiles.Phase5' | translate }}</td><td class="p-3 text-cyan-300">{{ 'ArmsRaceGuide.Stockpiles.Stock5' | translate }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Shop & Common Mistakes -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Spending Badges -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'ArmsRaceGuide.Shop.Title' | translate }}</h3>
+      <p class="text-xs text-slate-300 mb-3">{{ 'ArmsRaceGuide.Shop.Desc' | translate }}</p>
+      <ul class="space-y-2 text-xs text-slate-400 list-disc list-inside">
+        <li>{{ 'ArmsRaceGuide.Shop.Item1' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Shop.Item2' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Shop.Item3' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Shop.Item4' | translate }}</li>
+        <li>{{ 'ArmsRaceGuide.Shop.Item5' | translate }}</li>
+      </ul>
+    </div>
+
+    <!-- Common Mistakes -->
+    <div class="bg-red-950/20 border border-red-900/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-red-400">{{ 'ArmsRaceGuide.Mistakes.Title' | translate }}</h3>
+      <ul class="space-y-3 text-xs text-slate-300">
+        <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'ArmsRaceGuide.Mistakes.M1' | translate }}</div></li>
+        <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'ArmsRaceGuide.Mistakes.M2' | translate }}</div></li>
+        <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'ArmsRaceGuide.Mistakes.M3' | translate }}</div></li>
+        <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'ArmsRaceGuide.Mistakes.M4' | translate }}</div></li>
+        <li class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'ArmsRaceGuide.Mistakes.M5' | translate }}</div></li>
+      </ul>
+    </div>
+  </div>
+
+</div>

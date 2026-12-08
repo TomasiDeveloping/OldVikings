@@ -1,0 +1,80 @@
+<div class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-6 backdrop-blur-md shadow-xl">
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
+    <div>
+      <h3 class="text-lg font-black uppercase tracking-wider text-white">
+        Weekly Schedule Image Generator
+      </h3>
+      <p class="text-xs font-mono text-slate-400 mt-1">
+        Select both full hours (UTC) to generate and download the current Old Vikings (VI5) schedule image.
+      </p>
+    </div>
+    <span class="px-3 py-1 rounded-lg bg-rose-500/15 border border-rose-500/40 text-rose-300 text-xs font-mono font-bold self-start sm:self-auto">
+          UTC FULL HOURS
+        </span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
+    <!-- Start Time 1 -->
+    <div class="space-y-2">
+      <label for="start1Hour" class="block text-xs font-bold uppercase tracking-wider text-amber-400">
+        Start Time 1 (UTC)
+      </label>
+      <select
+        id="start1Hour"
+        [value]="start1Utc()"
+        (change)="onStart1Change($event)"
+        class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-3 text-sm font-mono text-white cursor-pointer transition-colors">
+        <option value="">-- Select hour --</option>
+        @for (hour of fullHours; track hour) {
+          <option [value]="hour">{{ hour }} UTC</option>
+        }
+      </select>
+    </div>
+
+    <!-- Start Time 2 -->
+    <div class="space-y-2">
+      <label for="start2Hour" class="block text-xs font-bold uppercase tracking-wider text-amber-400">
+        Start Time 2 (UTC)
+      </label>
+      <select
+        id="start2Hour"
+        [value]="start2Utc()"
+        (change)="onStart2Change($event)"
+        class="w-full rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none px-4 py-3 text-sm font-mono text-white cursor-pointer transition-colors">
+        <option value="">-- Select hour --</option>
+        @for (hour of fullHours; track hour) {
+          <option [value]="hour">{{ hour }} UTC</option>
+        }
+      </select>
+    </div>
+
+    <!-- Generate & Download Button -->
+    <div>
+      <button
+        type="button"
+        [disabled]="!canGenerate()"
+        (click)="generateAndDownload()"
+        [class]="canGenerate()
+              ? 'w-full px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-rose-600 hover:bg-rose-500 text-white shadow-lg shadow-rose-600/25 transition-all cursor-pointer'
+              : 'w-full px-5 py-3 rounded-xl text-xs font-black uppercase tracking-wider bg-slate-800 text-slate-500 border border-slate-700/70 cursor-not-allowed'">
+        @if (isDownloading()) {
+          <span>Generating Image...</span>
+        } @else {
+          <span>Generate & Download Image</span>
+        }
+      </button>
+    </div>
+  </div>
+
+  @if (!canGenerate()) {
+    <p class="text-xs font-mono text-slate-400">
+      Please choose both <span class="text-amber-400">Start Time 1</span> and <span class="text-amber-400">Start Time 2</span> to enable the button.
+    </p>
+  }
+
+  @if (errorMessage()) {
+    <div class="bg-rose-950/50 border border-rose-500/50 text-rose-300 text-xs font-mono rounded-xl p-3.5">
+      {{ errorMessage() }}
+    </div>
+  }
+</div>

@@ -1,0 +1,95 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-8 relative z-10 text-white">
+
+  <!-- Header & Main Tabs -->
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-amber-500/20 pb-6">
+    <div>
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-black tracking-widest uppercase mb-2">
+        <span>🚂</span> R4 Command Control
+      </div>
+      <h2 class="text-2xl sm:text-3xl font-black font-cyber text-white uppercase tracking-wider">
+        Train Configuration & Management
+      </h2>
+    </div>
+
+    <!-- Main Tabs -->
+    <div class="flex flex-wrap lg:flex-nowrap items-center gap-1.5 bg-slate-900/80 p-1.5 rounded-2xl border border-slate-800 backdrop-blur-md self-start lg:self-auto">
+      <button
+        (click)="setTab('conductors')"
+        [class]="activeTab() === 'conductors'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-purple-600 text-white shadow-lg shadow-purple-500/20 transition-all cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap text-slate-400 hover:text-white transition-all cursor-pointer'">
+        Conductors ({{ conductors().length }})
+      </button>
+      <button
+        (click)="setTab('vips')"
+        [class]="activeTab() === 'vips'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-amber-500 text-black shadow-lg shadow-amber-500/20 transition-all cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap text-slate-400 hover:text-white transition-all cursor-pointer'">
+        VIP Guests ({{ vips().length }})
+      </button>
+      <button
+        (click)="setTab('players')"
+        [class]="activeTab() === 'players'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cyan-500 text-black shadow-lg shadow-cyan-500/20 transition-all cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap text-slate-400 hover:text-white transition-all cursor-pointer'">
+        Players ({{ players().length }})
+      </button>
+      <button
+        (click)="setTab('schedule-image')"
+        [class]="activeTab() === 'schedule-image'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-rose-600 text-white shadow-lg shadow-rose-500/20 transition-all cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap text-slate-400 hover:text-white transition-all cursor-pointer'">
+        Schedule Image
+      </button>
+    </div>
+  </div>
+
+  <!-- ERROR BANNER (Falls API nicht erreichbar) -->
+  @if (hasLoadError()) {
+    <div class="bg-rose-950/40 border border-rose-500/50 p-4 rounded-2xl flex items-center justify-between text-rose-300 font-mono text-xs shadow-lg">
+      <div class="flex items-center gap-3">
+        <span class="text-base">⚠️</span>
+        <span>Some system data could not be retrieved from the server. Running in fallback mode.</span>
+      </div>
+      <button (click)="retryLoading()" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl transition-all cursor-pointer shadow">
+        Retry Connection
+      </button>
+    </div>
+  }
+
+  @if (isLoading()) {
+    <div class="flex flex-col items-center justify-center py-20 space-y-4">
+      <div class="w-12 h-12 rounded-full border-4 border-amber-500/20 border-t-amber-400 animate-spin"></div>
+      <p class="text-xs font-mono text-amber-400 uppercase tracking-widest animate-pulse">Loading system data...</p>
+    </div>
+  } @else {
+
+    <!-- SUB-COMPONENT 1: CONDUCTORS -->
+    @if (activeTab() === 'conductors') {
+      <app-train-conductor
+        [conductors]="conductors()"
+        (conductorUpdated)="handleConductorUpdated($event)" />
+    }
+
+    <!-- SUB-COMPONENT 2: VIP GUESTS -->
+    @if (activeTab() === 'vips') {
+      <app-train-vip
+        [vips]="vips()"
+        (vipUpdated)="handleVipUpdated($event)" />
+    }
+
+    <!-- SUB-COMPONENT 3: PLAYERS -->
+    @if (activeTab() === 'players') {
+      <app-train-player
+        [players]="players()"
+        (playerAdded)="handlePlayerAdded($event)"
+        (playerDeleted)="handlePlayerDeleted($event)"
+        (playerUpdated)="handlePlayerUpdated($event)" />
+    }
+
+    @if (activeTab() === 'schedule-image') {
+      <app-train-schedule-image />
+    }
+
+  }
+</div>

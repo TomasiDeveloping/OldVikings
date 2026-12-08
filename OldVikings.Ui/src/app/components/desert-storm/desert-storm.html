@@ -1,0 +1,775 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>{{ 'DesertStorm.Badge' | translate }}</span>
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider mb-4">
+      {{ 'DesertStorm.Title' | translate }}
+    </h2>
+    <p class="text-slate-300 max-w-3xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'DesertStorm.Intro' | translate }}
+    </p>
+  </div>
+
+  <!-- Event Overview -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Overview.Title' | translate }}</h3>
+      <h4 class="text-lg font-bold text-white mb-3">{{ 'DesertStorm.Overview.SubTitle' | translate }}</h4>
+      <p class="text-slate-300 leading-relaxed text-sm mb-4">
+        {{ 'DesertStorm.Overview.Desc' | translate }}
+      </p>
+      <h5 class="text-sm font-bold text-cyan-300 uppercase tracking-wide mb-3">{{ 'DesertStorm.Overview.FeaturesTitle' | translate }}</h5>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F1' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F2' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F3' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F4' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F5' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300">✓ {{ 'DesertStorm.Overview.F6' | translate }}</div>
+        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-slate-300 md:col-span-2">✓ {{ 'DesertStorm.Overview.F7' | translate }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Schedule -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Schedule.Title' | translate }}</h3>
+      <h4 class="text-lg font-bold text-white mb-3">{{ 'DesertStorm.Schedule.SubTitle' | translate }}</h4>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+        <tr>
+          <th class="p-3 rounded-l-lg">{{ 'DesertStorm.Schedule.ColDay' | translate }}</th>
+          <th class="p-3">{{ 'DesertStorm.Schedule.ColPhase' | translate }}</th>
+          <th class="p-3 rounded-r-lg">{{ 'DesertStorm.Schedule.ColDetails' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs">
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Schedule.D1' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Schedule.P1' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Schedule.De1' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Schedule.D2' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Schedule.P2' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Schedule.De2' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Schedule.D3' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Schedule.P3' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Schedule.De3' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Schedule.D4' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Schedule.P4' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Schedule.De4' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Schedule.D5' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Schedule.P5' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Schedule.De5' | translate }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-2">
+      <strong class="text-cyan-300 block mb-1">{{ 'DesertStorm.Schedule.SlotsTitle' | translate }}</strong>
+      <p>• {{ 'DesertStorm.Schedule.S1' | translate }}</p>
+      <p>• {{ 'DesertStorm.Schedule.S2' | translate }}</p>
+      <p>• {{ 'DesertStorm.Schedule.S3' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Why Participate? -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Why.Title' | translate }}</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B1' | translate }}</div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B2' | translate }}</div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B3' | translate }}</div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B4' | translate }}</div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B5' | translate }}</div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-300">✅ {{ 'DesertStorm.Why.B6' | translate }}</div>
+    </div>
+  </div>
+
+  <!-- Registration and Eligibility -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Reg.Title' | translate }}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Reg.PowerTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.P1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.P2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.P3' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Reg.BaseTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.B1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.B2' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Reg.MemberTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.M1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.M2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Reg.M3' | translate }}</p>
+      </div>
+    </div>
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3 text-xs">
+      <h4 class="font-bold text-white text-sm text-cyan-300">{{ 'DesertStorm.Reg.ProcessTitle' | translate }}</h4>
+      <p class="text-slate-300"><strong>{{ 'DesertStorm.Reg.WhoTitle' | translate }}</strong> {{ 'DesertStorm.Reg.W1' | translate }}</p>
+      <p class="text-slate-300"><strong>{{ 'DesertStorm.Reg.WhoTitle2' | translate }}</strong> {{ 'DesertStorm.Reg.W2' | translate }}</p>
+      <div class="space-y-1 text-slate-400">
+        <p class="font-semibold text-slate-300">{{ 'DesertStorm.Reg.StepsTitle' | translate }}</p>
+        <p>1. <strong>{{ 'DesertStorm.Reg.S1Name' | translate }}:</strong> {{ 'DesertStorm.Reg.S1Desc' | translate }}</p>
+        <p>2. <strong>{{ 'DesertStorm.Reg.S2Name' | translate }}:</strong> {{ 'DesertStorm.Reg.S2Desc' | translate }}</p>
+        <p>3. <strong>{{ 'DesertStorm.Reg.S3Name' | translate }}:</strong> {{ 'DesertStorm.Reg.S3Desc' | translate }}</p>
+        <p>4. <strong>{{ 'DesertStorm.Reg.S4Name' | translate }}:</strong> {{ 'DesertStorm.Reg.S4Desc' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Task Force System -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.TaskForce.Title' | translate }}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.TaskForce.CompTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.C1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.C2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.C3' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.TaskForce.StratTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.S1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.S2' | translate }}</p>
+        <p class="text-slate-400 text-cyan-200">★ {{ 'DesertStorm.TaskForce.S3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.TaskForce.S4' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battlefield Buildings Reference -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Buildings.Title' | translate }}</h3>
+      <p class="text-slate-300 text-sm">{{ 'DesertStorm.Buildings.Desc' | translate }}</p>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+        <tr>
+          <th class="p-3 rounded-l-lg">{{ 'DesertStorm.Buildings.ColBuilding' | translate }}</th>
+          <th class="p-3">{{ 'DesertStorm.Buildings.ColQty' | translate }}</th>
+          <th class="p-3">{{ 'DesertStorm.Buildings.ColUnlock' | translate }}</th>
+          <th class="p-3">{{ 'DesertStorm.Buildings.ColInitial' | translate }}</th>
+          <th class="p-3">{{ 'DesertStorm.Buildings.ColHolding' | translate }}</th>
+          <th class="p-3 rounded-r-lg">{{ 'DesertStorm.Buildings.ColValue' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs">
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B1Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B1Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B1Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B1Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B1Hold' | translate }}</td><td class="p-3 text-cyan-300">{{ 'DesertStorm.Buildings.B1Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B2Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B2Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B2Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B2Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B2Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B2Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B3Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B3Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B3Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B3Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B3Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B3Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B4Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B4Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B4Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B4Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B4Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B4Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B5Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B5Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B5Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B5Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B5Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B5Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B6Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B6Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B6Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B6Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B6Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B6Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B7Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B7Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B7Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B7Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B7Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B7Val' | translate }}</td></tr>
+        <tr><td class="p-3 font-semibold text-white">{{ 'DesertStorm.Buildings.B8Name' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B8Qty' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B8Unlock' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B8Init' | translate }}</td><td class="p-3">{{ 'DesertStorm.Buildings.B8Hold' | translate }}</td><td class="p-3 text-slate-400">{{ 'DesertStorm.Buildings.B8Val' | translate }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Oil Wells Detail (Continuation from Part 1) -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.OilWells.Title' | translate }}</h3>
+    <div class="space-y-2 text-xs text-slate-300">
+      <p><strong>{{ 'DesertStorm.OilWells.ValuePointTitle' | translate }}</strong></p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.VP1' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.VP2' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.VP3' | translate }}</p>
+    </div>
+    <div class="space-y-2 text-xs text-slate-300">
+      <p><strong>{{ 'DesertStorm.OilWells.StratApproachTitle' | translate }}</strong></p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.SA1' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.SA2' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.SA3' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.OilWells.SA4' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Point Systems -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Points.Title' | translate }}</h3>
+    <p class="text-slate-300 text-sm">{{ 'DesertStorm.Points.Desc' | translate }}</p>
+
+    <!-- Battlefield Points -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Points.BFTitle' | translate }}</h4>
+      <p class="text-slate-300"><strong>{{ 'DesertStorm.Points.BFDefLabel' | translate }}</strong> {{ 'DesertStorm.Points.BFDef' | translate }}</p>
+      <div>
+        <strong class="text-white block mb-2">{{ 'DesertStorm.Points.BFEarnTitle' | translate }}</strong>
+        <div class="space-y-3">
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.BF1Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF1_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF1_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF1_3' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF1_4' | translate }}</p>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.BF2Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF2_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF2_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF2_3' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF2_4' | translate }}</p>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.BF3Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF3_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF3_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF3_3' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.BF3_4' | translate }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+        <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.BFVictoryTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Points.BFV1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Points.BFV2' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- Individual Points -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Points.IndTitle' | translate }}</h4>
+      <p class="text-slate-300"><strong>{{ 'DesertStorm.Points.IndDefLabel' | translate }}</strong> {{ 'DesertStorm.Points.IndDef' | translate }}</p>
+      <div>
+        <strong class="text-white block mb-2">{{ 'DesertStorm.Points.IndEarnTitle' | translate }}</strong>
+        <div class="space-y-3">
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.Ind1Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind1_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind1_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind1_3' | translate }}</p>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.Ind2Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind2_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind2_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind2_3' | translate }}</p>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.Ind3Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind3_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind3_2' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind3_3' | translate }}</p>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+            <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.Ind4Title' | translate }}</strong>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind4_1' | translate }}</p>
+            <p class="text-slate-400">• {{ 'DesertStorm.Points.Ind4_2' | translate }}</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800 space-y-1">
+        <strong class="text-cyan-200 block">{{ 'DesertStorm.Points.IndRewardTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Points.IndR1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Points.IndR2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Points.IndR3' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Point Optimization Strategy -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Opt.Title' | translate }}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Opt.BFMaxTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.BF1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.BF2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.BF3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.BF4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.BF5' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Opt.IndMaxTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.Ind1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.Ind2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.Ind3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.Ind4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Opt.Ind5' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Battle Structure and Phases -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Struct.Title' | translate }}</h3>
+      <p class="text-slate-300 text-sm">{{ 'DesertStorm.Struct.Desc' | translate }}</p>
+    </div>
+
+    <!-- Preparation Phase -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Struct.PrepTitle' | translate }}</h4>
+      <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.DurationLabel' | translate }}</strong> {{ 'DesertStorm.Struct.PrepDuration' | translate }}</p>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.SafeTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.S1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.S2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.S3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.S4' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.PreActTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.PA1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.PA2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.PA3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.PA4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.PA5' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.LoadTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.L1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.L2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.L3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.L4' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.CountTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.Cd1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.Cd2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Struct.Cd3' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- Stage 1 -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Struct.Stage1Title' | translate }}</h4>
+      <div class="space-y-1 text-slate-300">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.AvailTitle' | translate }}</strong>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St1_B1' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St1_B2' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St1_B3' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St1_B4' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Struct.St1_B5' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Struct.St1_B6' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Struct.St1_B7' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Struct.St1_B8' | translate }}</p>
+      </div>
+      <div class="space-y-2">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.StratObjTitle' | translate }}</strong>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St1_O1Label' | translate }}</strong> {{ 'DesertStorm.Struct.St1_O1Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St1_O2Label' | translate }}</strong> {{ 'DesertStorm.Struct.St1_O2Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St1_O3Label' | translate }}</strong> {{ 'DesertStorm.Struct.St1_O3Desc' | translate }}</p>
+      </div>
+      <p class="text-cyan-300 font-bold">★ {{ 'DesertStorm.Struct.St1_Key' | translate }}</p>
+    </div>
+
+    <!-- Stage 2 -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Struct.Stage2Title' | translate }}</h4>
+      <div class="space-y-1 text-slate-300">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.AvailTitle' | translate }}</strong>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St2_B1' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St2_B2' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Struct.St2_B3' | translate }}</p>
+      </div>
+      <div class="space-y-2">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.StratObjTitle' | translate }}</strong>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St2_O1Label' | translate }}</strong> {{ 'DesertStorm.Struct.St2_O1Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St2_O2Label' | translate }}</strong> {{ 'DesertStorm.Struct.St2_O2Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St2_O3Label' | translate }}</strong> {{ 'DesertStorm.Struct.St2_O3Desc' | translate }}</p>
+      </div>
+      <p class="text-cyan-300 font-bold">★ {{ 'DesertStorm.Struct.St2_Key' | translate }}</p>
+    </div>
+
+    <!-- Stage 3 -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-3 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Struct.Stage3Title' | translate }}</h4>
+      <div class="space-y-1 text-slate-300">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.AvailTitle' | translate }}</strong>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Struct.St3_B1' | translate }}</p>
+      </div>
+      <div class="space-y-2">
+        <strong class="text-white block">{{ 'DesertStorm.Struct.StratObjTitle' | translate }}</strong>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St3_O1Label' | translate }}</strong> {{ 'DesertStorm.Struct.St3_O1Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St3_O2Label' | translate }}</strong> {{ 'DesertStorm.Struct.St3_O2Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St3_O3Label' | translate }}</strong> {{ 'DesertStorm.Struct.St3_O3Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Struct.St3_O4Label' | translate }}</strong> {{ 'DesertStorm.Struct.St3_O4Desc' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Building Priorities by Phase -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Priorities.Title' | translate }}</h3>
+      <p class="text-slate-300 text-sm">{{ 'DesertStorm.Priorities.Desc' | translate }}</p>
+    </div>
+
+    <div class="space-y-4 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Priorities.P1Title' | translate }}</h4>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P1_T1' | translate }}</strong> {{ 'DesertStorm.Priorities.P1_T1Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P1_T2' | translate }}</strong> {{ 'DesertStorm.Priorities.P1_T2Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P1_T3' | translate }}</strong> {{ 'DesertStorm.Priorities.P1_T3Desc' | translate }}</p>
+        <div class="mt-2 pt-2 border-t border-slate-800 space-y-1">
+          <p class="font-semibold text-slate-300">{{ 'DesertStorm.Priorities.P1StratLabel' | translate }}</p>
+          <p class="text-slate-400">• {{ 'DesertStorm.Priorities.P1_S1' | translate }}</p>
+          <p class="text-slate-400">• {{ 'DesertStorm.Priorities.P1_S2' | translate }}</p>
+          <p class="text-slate-400">• {{ 'DesertStorm.Priorities.P1_S3' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Priorities.P2Title' | translate }}</h4>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P2_T1' | translate }}</strong> {{ 'DesertStorm.Priorities.P2_T1Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P2_T2' | translate }}</strong> {{ 'DesertStorm.Priorities.P2_T2Desc' | translate }}</p>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Priorities.P2_T3' | translate }}</strong> {{ 'DesertStorm.Priorities.P2_T3Desc' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stage 2 Strategic Approach (Continuation) -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-4">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Stage2Strat.Title' | translate }}</h3>
+    <div class="space-y-2 text-xs text-slate-300">
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage2Strat.S1' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage2Strat.S2' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage2Strat.S3' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage2Strat.S4' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Stage 3 Priority Rankings -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.Stage3Prio.Title' | translate }}</h3>
+      <p class="text-slate-300 text-sm">{{ 'DesertStorm.Stage3Prio.Desc' | translate }}</p>
+    </div>
+
+    <div class="space-y-4 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Stage3Prio.T1Title' | translate }}</h4>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Stage3Prio.T1_Sub' | translate }}</strong> {{ 'DesertStorm.Stage3Prio.T1_Desc' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T1_A' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T1_B' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Stage3Prio.T2Title' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T2_1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T2_2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T2_3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T2_4' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Stage3Prio.T3Title' | translate }}</h4>
+        <p class="text-slate-400"><strong>{{ 'DesertStorm.Stage3Prio.T3_Sub' | translate }}</strong> {{ 'DesertStorm.Stage3Prio.T3_Desc' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T3_A' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T3_B' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Stage3Prio.T4Title' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T4_1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.T4_2' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm mb-2">{{ 'DesertStorm.Stage3Prio.StratApproach' | translate }}</h4>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.SA1' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.SA2' | translate }}</p>
+      <p class="text-slate-400">• {{ 'DesertStorm.Stage3Prio.SA3' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Priority Adjustments Based on Situation -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Adjustments.Title' | translate }}</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-emerald-400 text-sm">{{ 'DesertStorm.Adjustments.DomTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Dom1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Dom2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Dom3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Dom4' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-amber-400 text-sm">{{ 'DesertStorm.Adjustments.CompTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Comp1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Comp2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Comp3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Comp4' | translate }}</p>
+      </div>
+      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2">
+        <h4 class="font-bold text-red-400 text-sm">{{ 'DesertStorm.Adjustments.BehindTitle' | translate }}</h4>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Behind1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Behind2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Behind3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Adjustments.Behind4' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nuclear Silo Strategy -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <div>
+      <h3 class="text-2xl font-black mb-2 uppercase text-cyan-400">{{ 'DesertStorm.SiloStrat.Title' | translate }}</h3>
+      <p class="text-slate-300 text-sm">{{ 'DesertStorm.SiloStrat.Desc' | translate }}</p>
+    </div>
+
+    <!-- Understanding Silo Importance -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.SiloStrat.ImportanceTitle' | translate }}</h4>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.SiloStrat.PointValLabel' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.PV1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.PV2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.PV3' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.SiloStrat.AllBldgLabel' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.AB1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.AB2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.AB3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.AB4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.AB5' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.SiloStrat.SignificanceLabel' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.Sig1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.Sig2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.SiloStrat.Sig3' | translate }}</p>
+        <p class="text-cyan-300 font-bold mt-2">★ {{ 'DesertStorm.SiloStrat.Conclusion' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- The 29-Minute Backdoor Strategy -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Backdoor.Title' | translate }}</h4>
+      <p class="text-slate-300"><strong>{{ 'DesertStorm.Backdoor.ConceptLabel' | translate }}</strong> {{ 'DesertStorm.Backdoor.ConceptDesc' | translate }}</p>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Backdoor.HowTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.H1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.H2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.H3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.H4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.H5' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Backdoor.CalcTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.C1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.C2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.C3' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Backdoor.WhenTitle' | translate }}</strong>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Backdoor.W1' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Backdoor.W2' | translate }}</p>
+        <p class="text-emerald-400">✅ {{ 'DesertStorm.Backdoor.W3' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Backdoor.W4' | translate }}</p>
+        <p class="text-red-400">❌ {{ 'DesertStorm.Backdoor.W5' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Backdoor.ExecTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.E1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.E2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.E3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.E4' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Backdoor.CounterTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.Ct1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.Ct2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.Ct3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Backdoor.Ct4' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- Silo Contest Tactics -->
+    <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4 text-xs">
+      <h4 class="font-bold text-cyan-300 text-sm">{{ 'DesertStorm.Contest.Title' | translate }}</h4>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Contest.OffCycleTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O5' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.O6' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Contest.DefHoldTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.D1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.D2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.D3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.D4' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.D5' | translate }}</p>
+      </div>
+      <div class="space-y-1">
+        <strong class="text-white block">{{ 'DesertStorm.Contest.ResMgmtTitle' | translate }}</strong>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.R1' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.R2' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.R3' | translate }}</p>
+        <p class="text-slate-400">• {{ 'DesertStorm.Contest.R4' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Common Mistakes -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-8">
+    <h2 class="text-3xl font-black uppercase text-cyan-400 mb-6">{{ 'DesertStorm.Mistakes.Title' | translate }}</h2>
+
+    <!-- Strategic -->
+    <div class="space-y-4">
+      <h3 class="text-xl font-bold text-slate-100 border-l-4 border-red-500 pl-3">{{ 'DesertStorm.Mistakes.StratTitle' | translate }}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-red-400">❌ {{ 'DesertStorm.Mistakes.S1' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S1P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S1R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S1S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-red-400">❌ {{ 'DesertStorm.Mistakes.S2' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S2P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S2R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S2S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-red-400">❌ {{ 'DesertStorm.Mistakes.S3' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S3P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S3R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S3S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-red-400">❌ {{ 'DesertStorm.Mistakes.S4' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S4P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S4R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S4S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-red-400">❌ {{ 'DesertStorm.Mistakes.S5' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S5P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S5R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.S5S' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tactical -->
+    <div class="space-y-4">
+      <h3 class="text-xl font-bold text-slate-100 border-l-4 border-amber-500 pl-3">{{ 'DesertStorm.Mistakes.TactTitle' | translate }}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-amber-400">❌ {{ 'DesertStorm.Mistakes.T1' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T1P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T1R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T1S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-amber-400">❌ {{ 'DesertStorm.Mistakes.T2' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T2P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T2R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T2S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-amber-400">❌ {{ 'DesertStorm.Mistakes.T3' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T3P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T3R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T3S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-amber-400">❌ {{ 'DesertStorm.Mistakes.T4' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T4P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T4R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.T4S' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Comm -->
+    <div class="space-y-4">
+      <h3 class="text-xl font-bold text-slate-100 border-l-4 border-cyan-500 pl-3">{{ 'DesertStorm.Mistakes.CommTitle' | translate }}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-cyan-400">❌ {{ 'DesertStorm.Mistakes.C1' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C1P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C1R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C1S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-cyan-400">❌ {{ 'DesertStorm.Mistakes.C2' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C2P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C2R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C2S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-cyan-400">❌ {{ 'DesertStorm.Mistakes.C3' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C3P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C3R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C3S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-cyan-400">❌ {{ 'DesertStorm.Mistakes.C4' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C4P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C4R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.C4S' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reg -->
+    <div class="space-y-4">
+      <h3 class="text-xl font-bold text-slate-100 border-l-4 border-emerald-500 pl-3">{{ 'DesertStorm.Mistakes.RegTitle' | translate }}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-emerald-400">❌ {{ 'DesertStorm.Mistakes.R1' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R1P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R1R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R1S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-emerald-400">❌ {{ 'DesertStorm.Mistakes.R2' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R2P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R2R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R2S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-emerald-400">❌ {{ 'DesertStorm.Mistakes.R3' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R3P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R3R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R3S' | translate }}</p>
+        </div>
+        <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 text-xs space-y-1">
+          <p class="font-bold text-emerald-400">❌ {{ 'DesertStorm.Mistakes.R4' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ProblemLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R4P' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.ResultLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R4R' | translate }}</p>
+          <p class="text-slate-400"><strong>{{ 'DesertStorm.SolutionLabel' | translate }}</strong> {{ 'DesertStorm.Mistakes.R4S' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Conclusion -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h2 class="text-3xl font-black uppercase text-cyan-400">{{ 'DesertStorm.Conclusion.Title' | translate }}</h2>
+    <p class="text-slate-300 text-sm">{{ 'DesertStorm.Conclusion.Desc' | translate }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-4">
+        <h4 class="font-bold text-emerald-300">{{ 'DesertStorm.Conclusion.SuccessFactors' | translate }}</h4>
+        <ul class="list-disc pl-5 text-xs text-slate-400 space-y-1">
+          <li><strong>{{ 'DesertStorm.Conclusion.SF1' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.SF2' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.SF3' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.SF4' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.SF5' | translate }}</strong></li>
+        </ul>
+      </div>
+      <div class="space-y-4">
+        <h4 class="font-bold text-amber-300">{{ 'DesertStorm.Conclusion.VictoryPath' | translate }}</h4>
+        <ul class="list-disc pl-5 text-xs text-slate-400 space-y-1">
+          <li><strong>{{ 'DesertStorm.Conclusion.VP1' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.VP2' | translate }}</strong></li>
+          <li><strong>{{ 'DesertStorm.Conclusion.VP3' | translate }}</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>

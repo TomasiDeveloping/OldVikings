@@ -1,0 +1,310 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header & Titel (Modernisiert wie im Beispiel) -->
+  <div class="text-center mb-12 sm:mb-16 relative">
+
+    <!-- Hintergrund-Glow für Tiefe -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Modernes Badge -->
+    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-cyan-500/40 text-cyan-400 text-xs font-black tracking-widest uppercase mb-5 backdrop-blur-xl shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+      <span class="animate-pulse">🛡️</span>
+      <span>Marshal</span>
+    </div>
+
+    <!-- Moderner, gestochen scharfer Titel -->
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-200 to-cyan-400 uppercase tracking-tight sm:tracking-wider mb-5 drop-shadow-sm">
+      {{ 'MarshalsGuard.Intro.Title' | translate }}
+    </h2>
+
+    <!-- Subtiler Untertitel -->
+    <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed font-medium">
+      {{ 'MarshalsGuard.Intro.Desc1' | translate }}
+    </p>
+
+    <!-- Dezente Trennlinie mit Farbverlauf -->
+    <div class="mt-8 w-24 h-1 bg-gradient-to-r from-transparent via-cyan-500/50 to-transparent mx-auto rounded-full"></div>
+  </div>
+
+  <!-- Weitere Intro-Details als Box -->
+  <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4">
+    <div class="space-y-3 text-slate-300 text-sm leading-relaxed">
+      <p>{{ 'MarshalsGuard.Intro.Desc2' | translate }}</p>
+      <p>{{ 'MarshalsGuard.Intro.Desc3' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- What Is Marshal's Guard? & Event Schedule -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- What Is Marshal's Guard? -->
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4 flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">🎯</span>
+          <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.WhatIs.Title' | translate }}</h3>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">{{ 'MarshalsGuard.WhatIs.P1' | translate }}</p>
+        <p class="text-slate-300 text-sm leading-relaxed">{{ 'MarshalsGuard.WhatIs.P2' | translate }}</p>
+      </div>
+      <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-1.5 text-xs text-slate-300 mt-4">
+        <strong class="text-cyan-400 block uppercase tracking-wider mb-2 font-bold">{{ 'MarshalsGuard.WhatIs.StagesTitle' | translate }}</strong>
+        <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.WhatIs.S1' | translate }}</p>
+        <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.WhatIs.S2' | translate }}</p>
+        <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.WhatIs.S3' | translate }}</p>
+      </div>
+    </div>
+
+    <!-- Event Schedule -->
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4 flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">⏰</span>
+          <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Schedule.Title' | translate }}</h3>
+        </div>
+        <p class="text-slate-300 text-sm leading-relaxed">{{ 'MarshalsGuard.Schedule.Desc' | translate }}</p>
+      </div>
+      <div class="space-y-4 mt-4">
+        <div class="bg-slate-950/80 border border-slate-800 p-4 rounded-xl space-y-1.5 text-xs text-slate-300">
+          <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.Schedule.R1' | translate }}</p>
+          <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.Schedule.R2' | translate }}</p>
+          <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.Schedule.R3' | translate }}</p>
+          <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.Schedule.R4' | translate }}</p>
+          <p class="flex items-center gap-2"><span>•</span> {{ 'MarshalsGuard.Schedule.R5' | translate }}</p>
+        </div>
+        <p class="text-slate-400 text-xs italic">{{ 'MarshalsGuard.Schedule.Footer' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before the Event -->
+  <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">🛠️</span>
+      <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Before.Title' | translate }}</h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Before.DiffTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Before.DiffDesc' | translate }}</p>
+        <p class="text-slate-400">{{ 'MarshalsGuard.Before.DiffSubDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Before.D1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.D2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.D3' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.D4' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Before.DonTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Before.DonDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Before.Do1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.Do2' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.Before.DonSub' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Before.RecTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Before.RecDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Before.Re1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.Re2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.Re3' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.Re4' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.Before.RecSub' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Before.LayoutTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Before.LayoutDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Before.L1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.L2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.L3' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Before.L4' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.Before.LayoutSub' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- During the Event -->
+  <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">⚔️</span>
+      <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.During.Title' | translate }}</h3>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.During.RallyMechTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.During.RMDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.During.RM1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.RM2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.RM3' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.RM4' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.During.RMSub' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.During.BonusTitle' | translate }}</h4>
+        <div class="space-y-2 text-slate-300">
+          <p>{{ 'MarshalsGuard.During.BDesc1' | translate }}</p>
+          <p>{{ 'MarshalsGuard.During.BDesc2' | translate }}</p>
+          <p>{{ 'MarshalsGuard.During.BDesc3' | translate }}</p>
+          <p>{{ 'MarshalsGuard.During.BDesc4' | translate }}</p>
+        </div>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.During.RotTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.During.RotDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.During.Ro1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.Ro2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.Ro3' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.During.RotSub' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.During.MarchTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.During.MarchDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.During.M1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.M2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.During.M3' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.During.OfflineDesc' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Alliance Coordination -->
+  <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-6">
+    <div class="flex items-center gap-3">
+      <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">🤝</span>
+      <h3 class="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Coord.Title' | translate }}</h3>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Coord.LeadTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Coord.LeadDesc' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Coord.L1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.L2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.L3' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.L4' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.L5' | translate }}</p>
+        </div>
+        <p class="text-slate-400 pt-2">{{ 'MarshalsGuard.Coord.LeadSub' | translate }}</p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 p-5 rounded-xl space-y-3">
+        <h4 class="font-bold text-cyan-300 text-sm uppercase tracking-wider">{{ 'MarshalsGuard.Coord.SchedTitle' | translate }}</h4>
+        <p class="text-slate-300">{{ 'MarshalsGuard.Coord.SchedDesc' | translate }}</p>
+        <p class="text-cyan-400 font-bold pt-2 uppercase tracking-wide">{{ 'MarshalsGuard.Coord.TechTitle' | translate }}</p>
+        <div class="space-y-1.5 pt-1 text-slate-300">
+          <p>• {{ 'MarshalsGuard.Coord.T1' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.T2' | translate }}</p>
+          <p>• {{ 'MarshalsGuard.Coord.T3' | translate }}</p>
+        </div>
+        <p class="text-slate-300 pt-2 font-medium">{{ 'MarshalsGuard.Coord.ContTitle' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rewards & Heroes & Healing -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 backdrop-blur-sm shadow-xl space-y-4 text-xs flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-base">🎁</span>
+          <h3 class="text-base font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Rewards.Title' | translate }}</h3>
+        </div>
+        <p class="text-slate-300 leading-relaxed">{{ 'MarshalsGuard.Rewards.Desc' | translate }}</p>
+      </div>
+      <div class="space-y-2 pt-3 border-t border-slate-800 text-slate-300">
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Rewards.AllianceLabel' | translate }}</strong> {{ 'MarshalsGuard.Rewards.AllianceDesc' | translate }}</p>
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Rewards.IndLabel' | translate }}</strong> {{ 'MarshalsGuard.Rewards.IndDesc' | translate }}</p>
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Rewards.MVPlabel' | translate }}</strong> {{ 'MarshalsGuard.Rewards.MVPdesc' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 backdrop-blur-sm shadow-xl space-y-4 text-xs flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-base">🦸‍♂️</span>
+          <h3 class="text-base font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Heroes.Title' | translate }}</h3>
+        </div>
+        <p class="text-slate-300 leading-relaxed">{{ 'MarshalsGuard.Heroes.Desc' | translate }}</p>
+      </div>
+      <div class="space-y-2 pt-3 border-t border-slate-800 text-slate-300">
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Heroes.SupLabel' | translate }}</strong> {{ 'MarshalsGuard.Heroes.SupDesc' | translate }}</p>
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Heroes.DpsLabel' | translate }}</strong> {{ 'MarshalsGuard.Heroes.DpsDesc' | translate }}</p>
+        <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Heroes.FrontLabel' | translate }}</strong> {{ 'MarshalsGuard.Heroes.FrontDesc' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 backdrop-blur-sm shadow-xl space-y-4 text-xs flex flex-col justify-between">
+      <div class="space-y-3">
+        <div class="flex items-center gap-2.5">
+          <span class="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-base">🏥</span>
+          <h3 class="text-base font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Healing.Title' | translate }}</h3>
+        </div>
+        <p class="text-slate-300 leading-relaxed">{{ 'MarshalsGuard.Healing.Desc' | translate }}</p>
+      </div>
+      <div class="space-y-1.5 pt-3 border-t border-slate-800 text-slate-300">
+        <p>• {{ 'MarshalsGuard.Healing.H1' | translate }}</p>
+        <p>• {{ 'MarshalsGuard.Healing.H2' | translate }}</p>
+        <p>• {{ 'MarshalsGuard.Healing.H3' | translate }}</p>
+        <p>• {{ 'MarshalsGuard.Healing.H4' | translate }}</p>
+        <p class="text-slate-400 pt-2 italic">{{ 'MarshalsGuard.Healing.Sub' | translate }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advanced Tips & Common Mistakes -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <!-- Advanced Tips -->
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4 text-xs flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xl">💡</span>
+          <h3 class="text-lg sm:text-xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Adv.Title' | translate }}</h3>
+        </div>
+        <div class="space-y-3 text-slate-300">
+          <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Adv.T1' | translate }}</strong> {{ 'MarshalsGuard.Adv.D1' | translate }}</p>
+          <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Adv.T2' | translate }}</strong> {{ 'MarshalsGuard.Adv.D2' | translate }}</p>
+          <p><strong class="text-cyan-300 block mb-0.5">{{ 'MarshalsGuard.Adv.T3' | translate }}</strong> {{ 'MarshalsGuard.Adv.D3' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Common Mistakes -->
+    <div class="bg-slate-900/50 border border-slate-800 hover:border-red-500/30 transition-all rounded-2xl p-6 sm:p-8 backdrop-blur-sm shadow-xl space-y-4 text-xs flex flex-col justify-between">
+      <div class="space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xl">⚠️</span>
+          <h3 class="text-lg sm:text-xl font-black uppercase tracking-wider text-white">{{ 'MarshalsGuard.Mistakes.Title' | translate }}</h3>
+        </div>
+        <div class="space-y-2 text-slate-300">
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M1' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M2' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M3' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M4' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M5' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M6' | translate }}</span></p>
+          <p class="flex items-start gap-2"><span class="text-red-400">❌</span> <span>{{ 'MarshalsGuard.Mistakes.M7' | translate }}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

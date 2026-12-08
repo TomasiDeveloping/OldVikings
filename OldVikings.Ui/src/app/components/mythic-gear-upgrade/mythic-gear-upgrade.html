@@ -1,0 +1,180 @@
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-12 relative z-10 text-white">
+
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <span>{{ 'MythicGearGuide.Badge' | translate }}</span>
+    </div>
+    <h2 class="text-3xl sm:text-5xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-300 uppercase tracking-wider mb-2">
+      {{ 'MythicGearGuide.Title' | translate }}
+    </h2>
+  </div>
+
+  <!-- What This Guide Answers & Core Rule -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.WhatAnswers.Title' | translate }}</h3>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        {{ 'MythicGearGuide.WhatAnswers.Desc' | translate }}
+      </p>
+    </div>
+
+    <div class="bg-cyan-950/30 border border-cyan-500/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-300">{{ 'MythicGearGuide.CoreRule.Title' | translate }}</h3>
+      <p class="text-xs text-cyan-200 leading-relaxed font-semibold">
+        {{ 'MythicGearGuide.CoreRule.Desc' | translate }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Step 1: Identify Your Main DPS Hero -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-2xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.Step1.Title' | translate }}</h3>
+    <p class="text-xs text-slate-300 mb-6">{{ 'MythicGearGuide.Step1.Desc' | translate }}</p>
+
+    <div class="overflow-x-auto mb-4">
+      <table class="w-full text-left text-sm text-slate-300">
+        <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+        <tr>
+          <th class="p-3 rounded-l-lg">{{ 'MythicGearGuide.Step1.ColSquad' | translate }}</th>
+          <th class="p-3">{{ 'MythicGearGuide.Step1.ColHero' | translate }}</th>
+          <th class="p-3 rounded-r-lg">{{ 'MythicGearGuide.Step1.ColWhy' | translate }}</th>
+        </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-800 text-xs font-mono">
+        <tr>
+          <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Step1.SquadTank' | translate }}</td>
+          <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Step1.HeroKimberly' | translate }}</td>
+          <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Step1.WhyKimberly' | translate }}</td>
+        </tr>
+        <tr>
+          <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Step1.SquadAircraft' | translate }}</td>
+          <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Step1.HeroDva' | translate }}</td>
+          <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Step1.WhyDva' | translate }}</td>
+        </tr>
+        <tr>
+          <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Step1.SquadMissile' | translate }}</td>
+          <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Step1.HeroFiona' | translate }}</td>
+          <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Step1.WhyFiona' | translate }}</td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-xs text-slate-400">{{ 'MythicGearGuide.Step1.Note' | translate }}</p>
+  </div>
+
+  <!-- Step 2: The Piece Order on That Hero -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
+    <h3 class="text-2xl font-black uppercase text-cyan-400">{{ 'MythicGearGuide.Step2.Title' | translate }}</h3>
+    <p class="text-xs text-slate-300">{{ 'MythicGearGuide.Step2.Desc' | translate }}</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="bg-slate-800/40 border border-slate-700/50 p-4 rounded-xl">
+        <h4 class="font-bold text-cyan-300 mb-1">{{ 'MythicGearGuide.Step2.Piece1Title' | translate }}</h4>
+        <p class="text-xs text-slate-400">{{ 'MythicGearGuide.Step2.Piece1Desc' | translate }}</p>
+      </div>
+      <div class="bg-slate-800/40 border border-slate-700/50 p-4 rounded-xl">
+        <h4 class="font-bold text-cyan-300 mb-1">{{ 'MythicGearGuide.Step2.Piece2Title' | translate }}</h4>
+        <p class="text-xs text-slate-400">{{ 'MythicGearGuide.Step2.Piece2Desc' | translate }}</p>
+      </div>
+      <div class="bg-slate-800/40 border border-slate-700/50 p-4 rounded-xl">
+        <h4 class="font-bold text-cyan-300 mb-1">{{ 'MythicGearGuide.Step2.Piece3Title' | translate }}</h4>
+        <p class="text-xs text-slate-400">{{ 'MythicGearGuide.Step2.Piece3Desc' | translate }}</p>
+      </div>
+      <div class="bg-slate-800/40 border border-slate-700/50 p-4 rounded-xl">
+        <h4 class="font-bold text-cyan-300 mb-1">{{ 'MythicGearGuide.Step2.Piece4Title' | translate }}</h4>
+        <p class="text-xs text-slate-400">{{ 'MythicGearGuide.Step2.Piece4Desc' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="space-y-4 pt-4 border-t border-slate-800 text-xs text-slate-300">
+      <p><strong class="text-white">{{ 'MythicGearGuide.Step2.WhyGunTitle' | translate }}</strong> {{ 'MythicGearGuide.Step2.WhyGunDesc' | translate }}</p>
+      <p><strong class="text-white">{{ 'MythicGearGuide.Step2.DvaExceptionTitle' | translate }}</strong> {{ 'MythicGearGuide.Step2.DvaExceptionDesc' | translate }}</p>
+      <p><strong class="text-white">{{ 'MythicGearGuide.Step2.MurphyExceptionTitle' | translate }}</strong> {{ 'MythicGearGuide.Step2.MurphyExceptionDesc' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Step 3 & Mythic Blueprint Sources -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Step 3 -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.Step3.Title' | translate }}</h3>
+      <ul class="space-y-3 text-xs text-slate-300 list-disc list-inside mb-4">
+        <li><strong class="text-white">{{ 'MythicGearGuide.Step3.Point1Title' | translate }}</strong> {{ 'MythicGearGuide.Step3.Point1Desc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Step3.Point2Title' | translate }}</strong> {{ 'MythicGearGuide.Step3.Point2Desc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Step3.Point3Title' | translate }}</strong> {{ 'MythicGearGuide.Step3.Point3Desc' | translate }}</li>
+      </ul>
+    </div>
+
+    <!-- Blueprint Sources -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.Sources.Title' | translate }}</h3>
+      <ul class="space-y-2 text-xs text-slate-300 list-disc list-inside mb-3">
+        <li><strong class="text-white">{{ 'MythicGearGuide.Sources.AmmoTitle' | translate }}</strong> {{ 'MythicGearGuide.Sources.AmmoDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Sources.SeasonTitle' | translate }}</strong> {{ 'MythicGearGuide.Sources.SeasonDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Sources.HonorTitle' | translate }}</strong> {{ 'MythicGearGuide.Sources.HonorDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Sources.AnniversaryTitle' | translate }}</strong> {{ 'MythicGearGuide.Sources.AnniversaryDesc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Sources.MarketTitle' | translate }}</strong> {{ 'MythicGearGuide.Sources.MarketDesc' | translate }}</li>
+      </ul>
+      <p class="text-xs text-cyan-300 font-semibold">{{ 'MythicGearGuide.Sources.BracketRule' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Approximate Timeline & Prerequisites -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Timeline -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.Timeline.Title' | translate }}</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-slate-300">
+          <thead class="bg-slate-800 text-xs uppercase text-slate-200">
+          <tr>
+            <th class="p-3 rounded-l-lg">{{ 'MythicGearGuide.Timeline.ColMilestone' | translate }}</th>
+            <th class="p-3">{{ 'MythicGearGuide.Timeline.ColF2P' | translate }}</th>
+            <th class="p-3 rounded-r-lg">{{ 'MythicGearGuide.Timeline.ColSpender' | translate }}</th>
+          </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-xs font-mono">
+          <tr>
+            <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Timeline.Row1Milestone' | translate }}</td>
+            <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Timeline.Row1F2P' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Timeline.Row1Spender' | translate }}</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Timeline.Row2Milestone' | translate }}</td>
+            <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Timeline.Row2F2P' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Timeline.Row2Spender' | translate }}</td>
+          </tr>
+          <tr>
+            <td class="p-3 font-semibold text-white">{{ 'MythicGearGuide.Timeline.Row3Milestone' | translate }}</td>
+            <td class="p-3 text-cyan-300">{{ 'MythicGearGuide.Timeline.Row3F2P' | translate }}</td>
+            <td class="p-3 text-slate-400">{{ 'MythicGearGuide.Timeline.Row3Spender' | translate }}</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Prerequisites -->
+    <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+      <h3 class="text-xl font-black mb-4 uppercase text-cyan-400">{{ 'MythicGearGuide.Prereqs.Title' | translate }}</h3>
+      <ul class="space-y-3 text-xs text-slate-300 list-disc list-inside">
+        <li><strong class="text-white">{{ 'MythicGearGuide.Prereqs.Item1Title' | translate }}</strong> {{ 'MythicGearGuide.Prereqs.Item1Desc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Prereqs.Item2Title' | translate }}</strong> {{ 'MythicGearGuide.Prereqs.Item2Desc' | translate }}</li>
+        <li><strong class="text-white">{{ 'MythicGearGuide.Prereqs.Item3Title' | translate }}</strong> {{ 'MythicGearGuide.Prereqs.Item3Desc' | translate }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Common Mistakes -->
+  <div class="bg-red-950/20 border border-red-900/30 rounded-2xl p-6 sm:p-8 backdrop-blur-sm">
+    <h3 class="text-xl font-black mb-4 uppercase text-red-400">{{ 'MythicGearGuide.Mistakes.Title' | translate }}</h3>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-300">
+      <div class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'MythicGearGuide.Mistakes.M1' | translate }}</div></div>
+      <div class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'MythicGearGuide.Mistakes.M2' | translate }}</div></div>
+      <div class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'MythicGearGuide.Mistakes.M3' | translate }}</div></div>
+      <div class="flex items-start gap-2"><span class="text-red-400 font-bold">✕</span><div>{{ 'MythicGearGuide.Mistakes.M4' | translate }}</div></div>
+    </div>
+  </div>
+
+</div>

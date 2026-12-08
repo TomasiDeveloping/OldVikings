@@ -1,0 +1,301 @@
+<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20 space-y-6 sm:space-y-10 relative z-10 text-white overflow-x-hidden">
+
+  <!-- ========================================== -->
+  <!-- HERO HEADER & TITEL                        -->
+  <!-- ========================================== -->
+  <div class="relative text-center mb-10">
+
+    <!-- Back Button (Desktop: absolut links, Mobile: normaler Fluss) -->
+    <div class="sm:absolute sm:left-0 sm:top-0 mb-4 sm:mb-0 flex justify-start">
+      <button
+        [routerLink]="['/train-system']"
+        class="px-4 py-2.5 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 text-cyan-400 text-xs font-mono font-bold flex items-center gap-2 shadow-xl backdrop-blur-md transition-all group cursor-pointer">
+        <svg class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        {{ 'Train.History.BackButton' | translate }}
+      </button>
+    </div>
+
+    <!-- Server Badge -->
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900/80 border border-cyan-500/30 text-cyan-400 text-xs font-black tracking-widest uppercase mb-4 backdrop-blur-md">
+      <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      </svg>
+      Train Archive
+    </div>
+
+    <!-- Main Title -->
+    <h2 class="text-3xl sm:text-4xl font-black font-cyber text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-500 uppercase tracking-wider mb-4">
+      {{ 'Train.History.PageTitle' | translate }}
+    </h2>
+
+    <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+      {{ 'Train.History.PageSubtitle' | translate }}
+    </p>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- FILTER & SEARCH BAR                        -->
+  <!-- ========================================== -->
+  <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-4 sm:p-5 backdrop-blur-md shadow-xl flex flex-col md:flex-row items-center justify-between gap-4">
+
+    <!-- Player Search Input -->
+    <div class="relative w-full md:flex-1">
+      <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+      </div>
+      <input
+        type="text"
+        [value]="searchPlayer()"
+        (input)="onSearchChange($any($event.target).value)"
+        [placeholder]="'Train.History.SearchPlaceholder' | translate"
+        class="w-full pl-11 pr-4 py-3 bg-slate-950/80 border border-slate-800 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/50 transition-all shadow-inner font-mono">
+    </div>
+
+    <!-- Modern Year Picker (Pills) -->
+    <div class="flex items-center gap-1.5 bg-slate-950/80 border border-slate-800 p-1.5 rounded-xl w-full md:w-auto justify-center shrink-0">
+      @for (year of years(); track year) {
+        <button
+          (click)="onYearChange(year)"
+          class="flex-1 md:flex-initial px-4 py-2 rounded-lg font-mono text-xs font-bold transition-all cursor-pointer"
+          [class.bg-cyan-500]="selectedYear() === year"
+          [class.text-slate-950]="selectedYear() === year"
+          [class.shadow-lg]="selectedYear() === year"
+          [class.shadow-cyan-500]="selectedYear() === year"
+          [class.text-slate-400]="selectedYear() !== year"
+          [class.hover:text-white]="selectedYear() !== year">
+          {{ year }}
+        </button>
+      }
+    </div>
+
+  </div>
+
+  <!-- ========================================== -->
+  <!-- WEEKS LIST CONTAINER                       -->
+  <!-- ========================================== -->
+  <div class="space-y-4">
+    @if (weeks().length === 0 && !isLoading()) {
+      <div class="bg-slate-900/50 border border-slate-800 rounded-2xl p-12 text-center space-y-3 backdrop-blur-md shadow-xl">
+        <div class="flex justify-center mb-2">
+          <svg class="w-10 h-10 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+          </svg>
+        </div>
+        <div class="text-sm font-bold text-white uppercase tracking-wider font-cyber">
+          {{ 'Train.History.Empty.Title' | translate }}
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          {{ 'Train.History.Empty.Description' | translate }}
+        </div>
+      </div>
+    }
+
+    @for (week of weeks(); track week.id) {
+      <div
+        [id]="'week-' + week.id"
+        class="bg-slate-900/50 border border-slate-800 hover:border-cyan-500/30 rounded-2xl overflow-hidden backdrop-blur-md shadow-xl transition-all">
+
+        <details class="group" [open]="isWeekOpen(week.id)">
+          <summary class="flex items-center justify-between p-5 sm:p-6 font-bold text-white cursor-pointer select-none hover:bg-slate-900/80 transition-colors">
+
+            <!-- Week Header Info -->
+            <div class="flex flex-wrap items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 to-blue-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-md shrink-0">
+                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+                </svg>
+              </div>
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <span class="font-black uppercase tracking-wider font-cyber text-sm sm:text-base">
+                    {{ 'Train.WeekPlan.Title' | translate }}
+                  </span>
+                  @if (week.days && week.days.length > 0) {
+                    <span class="px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold shadow-inner">
+                      CW {{ week.days[0].date | date:'ww' }}
+                    </span>
+                  }
+                </div>
+                @if (week.days && week.days.length > 0) {
+                  <span class="text-xs text-slate-400 font-mono font-normal mt-0.5 block">
+                    {{ week.weekStartDate | date:'dd.MM.yyyy' }} – {{ week.days.at(-1)!.date | date:'dd.MM.yyyy' }}
+                  </span>
+                }
+              </div>
+            </div>
+
+            <!-- Chevron Icon -->
+            <div class="w-8 h-8 rounded-lg bg-slate-950 border border-slate-800 flex items-center justify-center text-cyan-400 group-open:rotate-180 transition-transform duration-300 shadow-inner shrink-0 ml-2">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </summary>
+
+          <!-- Week Days Breakdown -->
+          <div class="p-4 sm:p-5 border-t border-slate-800/80 bg-slate-950/40 space-y-2.5">
+            @for (d of week.days; track d.date) {
+              <div class="bg-slate-950/80 border border-slate-800/90 hover:border-slate-700 rounded-xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3.5 shadow-sm transition-all">
+
+                <!-- Date Info -->
+                <div class="md:w-32 shrink-0 flex md:flex-col items-baseline md:items-start justify-between gap-2">
+                  <div class="font-black text-white text-xs sm:text-sm uppercase tracking-wider font-cyber">
+                    {{ d.date | date: 'EEEE' }}
+                  </div>
+                  <div class="text-[11px] text-slate-400 font-mono">
+                    {{ d.date | date: 'dd.MM.yyyy' }}
+                  </div>
+                </div>
+
+                <!-- 2x Train Leader & 2x VIP Stacked Columns -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full md:flex-1">
+
+                  <!-- Leaders Column -->
+                  <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5 min-w-0">
+                    <div class="flex items-center justify-between px-1">
+                      <span class="text-[10px] font-mono uppercase tracking-widest font-extrabold text-cyan-400">
+                        {{ 'Train.WeekPlan.TrainLeader' | translate }}
+                      </span>
+                      <span class="text-[10px] font-mono text-slate-500">2x</span>
+                    </div>
+
+                    <!-- Leader 1 -->
+                    <div
+                      class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition-all min-w-0"
+                      [class.bg-cyan-950-40]="isHighlighted(d.leader1Player)"
+                      [class.border-cyan-500]="isHighlighted(d.leader1Player)"
+                      [class.shadow-[0_0_15px_rgba(6,182,212,0.25)]]="isHighlighted(d.leader1Player)"
+                      [class.bg-slate-950/70]="!isHighlighted(d.leader1Player)"
+                      [class.border-slate-800/70]="!isHighlighted(d.leader1Player)">
+                      <span class="text-[10px] font-mono font-bold text-cyan-400/90 bg-cyan-500/10 border border-cyan-500/20 px-1.5 py-0.5 rounded shrink-0">
+                        #1
+                      </span>
+                      <span
+                        class="text-xs sm:text-[13px] font-bold truncate flex-1 pill"
+                        [class.text-cyan-300]="isHighlighted(d.leader1Player)"
+                        [class.font-black]="isHighlighted(d.leader1Player)"
+                        [class.text-slate-200]="!isHighlighted(d.leader1Player)">
+                        {{ d.leader1Player || '—' }}
+                      </span>
+                      @if (isHighlighted(d.leader1Player)) {
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
+                      }
+                    </div>
+
+                    <!-- Leader 2 -->
+                    <div
+                      class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition-all min-w-0"
+                      [class.bg-cyan-950-40]="isHighlighted(d.leader2Player)"
+                      [class.border-cyan-500]="isHighlighted(d.leader2Player)"
+                      [class.shadow-[0_0_15px_rgba(6,182,212,0.25)]]="isHighlighted(d.leader2Player)"
+                      [class.bg-slate-950/70]="!isHighlighted(d.leader2Player)"
+                      [class.border-slate-800/70]="!isHighlighted(d.leader2Player)">
+                      <span class="text-[10px] font-mono font-bold text-cyan-400/90 bg-cyan-500/10 border border-cyan-500/20 px-1.5 py-0.5 rounded shrink-0">
+                        #2
+                      </span>
+                      <span
+                        class="text-xs sm:text-[13px] font-bold truncate flex-1 pill"
+                        [class.text-cyan-300]="isHighlighted(d.leader2Player)"
+                        [class.font-black]="isHighlighted(d.leader2Player)"
+                        [class.text-slate-200]="!isHighlighted(d.leader2Player)">
+                        {{ d.leader2Player || '—' }}
+                      </span>
+                      @if (isHighlighted(d.leader2Player)) {
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
+                      }
+                    </div>
+                  </div>
+
+                  <!-- VIPs Column -->
+                  <div class="bg-slate-900/75 border border-slate-800/80 rounded-xl p-2.5 space-y-1.5 min-w-0">
+                    <div class="flex items-center justify-between px-1">
+                      <span class="text-[10px] font-mono uppercase tracking-widest font-extrabold text-amber-400">
+                        {{ 'Train.WeekPlan.Vip' | translate }}
+                      </span>
+                      <span class="text-[10px] font-mono text-slate-500">2x</span>
+                    </div>
+
+                    <!-- VIP 1 -->
+                    <div
+                      class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition-all min-w-0"
+                      [class.bg-cyan-950-40]="isHighlighted(d.vip1Player)"
+                      [class.border-cyan-500]="isHighlighted(d.vip1Player)"
+                      [class.shadow-[0_0_15px_rgba(6,182,212,0.25)]]="isHighlighted(d.vip1Player)"
+                      [class.bg-slate-950/70]="!isHighlighted(d.vip1Player)"
+                      [class.border-slate-800/70]="!isHighlighted(d.vip1Player)">
+                      <span class="text-[10px] font-mono font-bold text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded shrink-0">
+                        #1
+                      </span>
+                      <span
+                        class="text-xs sm:text-[13px] font-bold truncate flex-1 pill"
+                        [class.text-cyan-300]="isHighlighted(d.vip1Player)"
+                        [class.font-black]="isHighlighted(d.vip1Player)"
+                        [class.text-slate-200]="!isHighlighted(d.vip1Player)">
+                        {{ d.vip1Player || '—' }}
+                      </span>
+                      @if (isHighlighted(d.vip1Player)) {
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
+                      }
+                    </div>
+
+                    <!-- VIP 2 -->
+                    <div
+                      class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border transition-all min-w-0"
+                      [class.bg-cyan-950-40]="isHighlighted(d.vip2Player)"
+                      [class.border-cyan-500]="isHighlighted(d.vip2Player)"
+                      [class.shadow-[0_0_15px_rgba(6,182,212,0.25)]]="isHighlighted(d.vip2Player)"
+                      [class.bg-slate-950/70]="!isHighlighted(d.vip2Player)"
+                      [class.border-slate-800/70]="!isHighlighted(d.vip2Player)">
+                      <span class="text-[10px] font-mono font-bold text-amber-400/90 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded shrink-0">
+                        #2
+                      </span>
+                      <span
+                        class="text-xs sm:text-[13px] font-bold truncate flex-1 pill"
+                        [class.text-cyan-300]="isHighlighted(d.vip2Player)"
+                        [class.font-black]="isHighlighted(d.vip2Player)"
+                        [class.text-slate-200]="!isHighlighted(d.vip2Player)">
+                        {{ d.vip2Player || '—' }}
+                      </span>
+                      @if (isHighlighted(d.vip2Player)) {
+                        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
+                      }
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            }
+          </div>
+        </details>
+
+      </div>
+    }
+  </div>
+
+  <!-- Load More Button -->
+  @if (hasMore()) {
+    <div class="flex justify-center pt-2">
+      <button
+        (click)="loadMore()"
+        [disabled]="isLoading()"
+        class="px-6 py-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-cyan-500/40 text-cyan-300 font-mono text-xs uppercase tracking-widest font-bold shadow-xl transition-all disabled:opacity-50 cursor-pointer flex items-center gap-2">
+        @if (isLoading()) {
+          <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Loading...</span>
+        } @else {
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+          <span>{{ 'Train.History.LoadMore' | translate }}</span>
+        }
+      </button>
+    </div>
+  }
+
+</div>
